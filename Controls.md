@@ -229,8 +229,8 @@ Stated plainly so you do not go hunting:
   (airstrike, orbital scan, emergency repair, ore boost, chronoshift) are fully implemented in the
   simulation and have no button. They are callable from the browser console only. This is a known
   gap, not a secret. The per-unit **faction ability** on `Shift+F` is a different thing and does
-  work — see [Units and Verbs](Units-and-Verbs).
+  work — see [Units and Verbs](/avihaymenahem/voltmarch/wiki/Units-and-Verbs).
 
 ---
 
-See also: [How to Play](How-to-Play) · [Base Building](Base-Building) · [Economy](Economy)
+See also: [How to Play](/avihaymenahem/voltmarch/wiki/How-to-Play) · [Base Building](/avihaymenahem/voltmarch/wiki/Base-Building) · [Economy](/avihaymenahem/voltmarch/wiki/Economy)
