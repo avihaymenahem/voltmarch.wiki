@@ -148,7 +148,7 @@ satchel. Extremely rewarding once it clicks. Not a first faction.
 
 ## Full roster pages
 
-- [Allied Forces](Faction-Allies)
-- [Soviet Union](Faction-Soviets)
-- [Meridian Pact](Faction-Meridian-Pact)
-- [The Reclamation](Faction-Reclamation)
+- [Allied Forces](Faction-Allies.md)
+- [Soviet Union](Faction-Soviets.md)
+- [Meridian Pact](Faction-Meridian-Pact.md)
+- [The Reclamation](Faction-Reclamation.md)
