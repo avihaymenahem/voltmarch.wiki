@@ -51,14 +51,14 @@ resets it.
 | Demolition Crew | destroy 25 structures | — | Orbital Scan power *(see §6)* |
 | Scorched Earth | destroy 100 structures | Demolition Crew | Warhead decal |
 | Blooded | promote 20 units to veteran | — | Veteran insignia |
-| Old Guard | promote 15 units to elite | Blooded | Emergency Repair power *(**unreachable — see §6**)* |
+| Old Guard | promote 15 units to elite | Blooded | Emergency Repair power |
 
 ### Economy
 
 | Mission | Target | Requires | Reward |
 | --- | --- | --- | --- |
 | Prospector | mine 25,000 credits of ore | — | **Map: Frozen Sector** |
-| Strip Mine | mine 250,000 | Prospector | **Tech centre** |
+| Strip Mine | mine 70,000 | Prospector | **Tech centre** |
 | Continental Yield | mine 1,000,000 | Strip Mine | Ore Boost power *(see §6)* |
 | War Chest | hold 20,000 credits at once | — | Magnate insignia |
 | Grid Surplus | run a 300-point power surplus | — | Grid decal |
@@ -72,6 +72,7 @@ resets it.
 | Production Line | train or build 100 units | — | Chevron decal |
 | Total Mobilisation | train or build 750 units | Production Line | **Map: Coral Shore** |
 | Motor Pool | build 200 vehicles | — | Laurel decal |
+| Air Wing | build 400 vehicles | Motor Pool | **Aircraft — all four armies** |
 | Hostile Takeover | capture 10 enemy structures | — | Chronoshift power *(see §6)* |
 
 ### Tactics
@@ -95,18 +96,20 @@ resets it.
 | Soviet Command | win 5 as the Soviet Union | — | Soviet insignia |
 | Iron Curtain Programme | win 20 as the Soviet Union | Soviet Command | Iron Curtain superweapon *(see §6)* |
 | Pact Command | win 5 as the Meridian Pact | — | Meridian insignia |
-| Pactworks Aviation | win 12 as the Meridian Pact | Pact Command | **Aircraft — both of them** |
-| Solar Lance Programme | win 20 as the Meridian Pact | Pactworks Aviation | Solar Lance superweapon *(see §6)* |
+| Solar Lance Programme | win 20 as the Meridian Pact | Pact Command | Solar Lance superweapon *(see §6)* |
 | Career Officer | finish 100 skirmishes | — | Star decal |
 
 > **There is no Reclamation mastery chain.** The Reclamation is fully playable from the first launch
 > and has no faction-specific missions and no insignia. (It does have a superweapon — the Stormworks
 > — which is gated on its tech building like everyone else's.)
 >
-> **The oddest gate in the table:** *Pactworks Aviation* asks for twelve wins **as the Meridian
-> Pact**, and it unlocks the air arm of **all four armies**. The Vindicator, the MiG, the Kestrel and
-> the Swarmhornet share one unlock id. If you want to fly as the Allies, the Soviets or the
-> Reclamation, you have to go and win a dozen games as somebody else first.
+> **The air arm used to live here, and it was the oddest gate in the table.** All four aircraft share
+> one unlock id, and it was paid by a mission asking for twelve wins **as the Meridian Pact** — so a
+> Reclamation player had to go and win a dozen games as somebody else's army to earn their own
+> gunship. It now sits on the vehicle chain instead, as **Air Wing** (build 400 vehicles), which is
+> where the air arm actually lives: all four aircraft are built by the War Factory off a Radar Dome.
+> The Meridian chain is two steps like the other two, and a player who had banked wins against the
+> old middle rung kept them — the superweapon step reuses the same mission id and the same metric.
 
 ---
 
@@ -160,7 +163,7 @@ What is behind the gate, and therefore what an unlock *widens*:
 | --- | --- |
 | Raider unit | Multigunner IFV · Attack Dog · Sandskiff · Arcspitter |
 | Tier-3 specialist | Prism Tank · Apocalypse Tank · Zenith Emitter · Slaghurler |
-| Aircraft | Vindicator · MiG Fighter · Kestrel Gunship · Swarmhornet — **all four behind one Meridian mission** |
+| Aircraft | Vindicator · MiG Fighter · Kestrel Gunship · Swarmhornet — all four behind **Air Wing**, on the vehicle chain |
 | Tech centre | Battle Lab · Reliquary · Crucible |
 | Specialist defence | Prism Tower · Tesla Coil · Helios Spire · Arc Pylon |
 | Anti-air emplacement | Multigunner AA *(Allied only — no other faction has a dedicated AA structure)* |
@@ -170,11 +173,20 @@ What is behind the gate, and therefore what an unlock *widens*:
 
 Two things follow from this that are easy to miss:
 
-**The tech centre is the biggest single unlock in the game.** Strip Mine — 250,000 credits of
-lifetime mined ore — opens the Battle Lab and its equivalents, and the tech building is the prereq
-for the tier-3 specialists, the Prism Tower, the capital ships and **every superweapon in the game**.
-Until you have it, four of your five sidebar tabs stop one tier short and you have no end-game at
-all. If you only chase one mission, chase this one.
+**The tech centre is the biggest single unlock in the game.** Strip Mine — 70,000 credits of
+lifetime banked ore, roughly one map's worth — opens the Battle Lab and its equivalents, and the tech
+building is the prereq for the tier-3 specialists, the Prism Tower, the capital ships and **every
+superweapon in the game**. Until you have it, four of your five sidebar tabs stop one tier short and
+you have no end-game at all. If you only chase one mission, chase this one.
+
+That target was 250,000 until v2.4.0, which was three whole maps of ore and put a mid-game building
+further out than any superweapon chain — so a new profile could not reach the late game from either
+side, because the AI mirrors your unlocks. It is one map now. Progress already banked still counts:
+the tracker keeps a raw total per mission and re-compares it, so nothing was reset.
+
+**Chains cost the sum of their rungs, not their last number.** A locked mission does not accumulate,
+so Strip Mine only starts counting once Prospector's 25,000 is done — and Fleet Admiral's "win 40"
+means 1 + 10 + 40 wins, not 40. Worth knowing before you plan a route.
 
 **The AI mirrors your unlocks.** By default the opponent resolves against the *same profile you do*,
 so unlocking the Apocalypse Tank also arms the enemy Soviets with it. This is deliberate: an AI
@@ -226,7 +238,7 @@ you name anywhere on the map.
 | --- | --- | --- | --- | --- |
 | **Orbital Scan** | Demolition Crew — raze 25 structures | 2:00 | 90 m | Permanently charts a wide circle of the map |
 | **Airstrike** | Armour Column — kill 250 vehicles | 2:30 | 20 m | 260 High Explosive on the marker. Friendly-fires. |
-| **Emergency Repair** | Old Guard — **unobtainable, see below** | 2:30 | 24 m | Restores 45 % of max HP to up to 24 units **and structures** |
+| **Emergency Repair** | Old Guard — promote 15 units to elite | 2:30 | 24 m | Restores 45 % of max HP to up to 24 units **and structures** |
 | **Ore Boost** | Continental Yield — mine 1,000,000 ore | 3:00 | — | 2,500 credits, immediately |
 | **Chronoshift** | Hostile Takeover — capture 10 structures | 4:00 | 30 m | Lifts up to 8 units from within 40 m of your base centroid to the marker |
 
@@ -273,13 +285,13 @@ So those five rewards are correct about the direction of travel and wrong about 
 Fourteen insignia and decals. Awarding one shows a banner and adds a line to the Missions screen.
 Nothing renders them — no unit, structure or HUD element reads a cosmetic id.
 
-### Old Guard cannot be completed
+### Old Guard used to be impossible
 
-*Old Guard* asks you to promote 15 units to **elite rank**, and its rule requires veterancy rank 3.
-Veterancy in this game caps at **rank 2** — rookie, veteran, elite, at 3 and 6 kills. The mission's
-counter can therefore never advance, and *Emergency Repair* — its reward — is permanently
-unobtainable. Since no power has a button yet this costs you nothing you could have used, but the
-mission will sit at 0/15 forever.
+*Old Guard* asks you to promote 15 units to **elite rank**. Its rule used to require veterancy rank
+3, and veterancy in this game caps at **rank 2** — rookie, veteran, elite, at 3 and 6 kills. The
+counter could therefore never advance, and *Emergency Repair*, its reward, was permanently
+unobtainable. The rule now asks for rank 2, so the mission completes normally and the power is
+reachable like any other.
 
 ---
 
