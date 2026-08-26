@@ -19,7 +19,7 @@ Three rules make the army, and every number on this page is one of them.
 **Nothing has a turret.** Not one unit in the roster, including the ships. A Reclamation hull cannot
 shoot anything it is not pointing at and cannot cover a flank while it drives. The compensation is
 authored directly: every Reclamation chassis turns a full radian per second faster than the
-equivalent Allied or Soviet hull — a Grinder slews at 2.73 rad/s against a Grizzly's 1.73. That buys
+equivalent Allied or Soviet hull — a Grinder slews at 2.73 rad/s against a Warden's 1.73. That buys
 back the reaction time. It does not buy back the arc.
 
 **It arcs, so it cannot siege.** Six of the army's ten guns are chained tesla arcs, five of them
@@ -28,8 +28,8 @@ conscript waves and Pact Wayfarer screens alike — and **0.60 against concrete*
 Reclamation answer to an enemy base is one siege hull and one man with a satchel. If both die, you
 can stand in the middle of someone's base doing almost nothing.
 
-**It is the cheapest and the frailest.** A Grinder is 600 credits against a Grizzly's 700 and a
-Rhino's 900, builds in nine seconds against eleven and thirteen, and dies at 270 hit points against
+**It is the cheapest and the frailest.** A Grinder is 600 credits against a Warden's 700 and a
+Anvil's 900, builds in nine seconds against eleven and thirteen, and dies at 270 hit points against
 340 and 420. A Scrap Picker is 90 credits and three seconds — the cheapest unit any army fields. The
 Reclamation wins by arriving first and by arriving again. It never wins a trade.
 
@@ -40,8 +40,8 @@ Grinder — name **only the Breaker Yard** in their prerequisites, where the All
 a Radar Dome. And the Breaker Yard is the cheapest and fastest vehicle factory in the game (1900
 credits / 22 s against everyone else's 2000 / 24 s), sitting behind the cheapest power plant. You
 reach a working army a few hundred credits and a few seconds ahead of everyone, and then you keep
-the lead, because a Grinder is 600 credits and nine seconds where a Grizzly is 700 and eleven and a
-Rhino is 900 and thirteen.
+the lead, because a Grinder is 600 credits and nine seconds where a Warden is 700 and eleven and a
+Anvil is 900 and thirteen.
 
 You pay for that on the grid. A Scrap Furnace is 240 credits for **80 power** — the cheapest plant
 in the game, the toughest at 950 hit points, and by a distance the least productive. Several of your
@@ -49,9 +49,11 @@ structures draw 40 or more, and the Arc Pylon alone draws **90**, the heaviest s
 building that is not a superweapon. A Reclamation base is a sprawl of five or six furnaces, every
 one of them a target, and your own defensive belt is what browns you out.
 
-The good news about a brownout: it does not stop your guns. Nothing in the Reclamation armoury is
-power-gated. The Spitpost and the Arc Pylon both keep firing through a total blackout, which is
-exactly the opposite of a Tesla Coil or a Helios Spire.
+Not one gun in the Reclamation armoury is electric in the sense the grid cares about — no Reclamation
+weapon carries the flag that silences a Tesla Coil or a Helios Spire the instant its owner dips into
+deficit. What still gets you is the building underneath the gun: a structure that draws power and is
+not getting any cannot shoot, whatever it is holding. The Spitpost draws nothing and fires through a
+total blackout. The Arc Pylon draws ninety, and is the first thing on your base to go dark.
 
 You get in close or you do nothing. Every arc you can drive is 14–20 m against everyone else's
 22–26, and you have no turrets. Reclamation engagements are decided by whether you closed the
@@ -63,9 +65,10 @@ Trained at the **Rookery**.
 
 | Unit | Cost | Time | Needs | HP | Armour | Speed | Weapon | Range | Air | What it is for |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Scrap Picker | **90** | **3 s** | Rookery | 85 | Infantry | 3.6 | Arc Prod, 26, tesla, chains to 1 | 14 m | yes | Ninety credits, three seconds, bring forty. The cheapest unit in the game — and unlike a G.I. or a Conscript, his warhead actually hurts armour (0.90 vs Heavy) and aircraft |
+| Scrap Picker | **90** | **3 s** | Rookery | 85 | Infantry | 3.6 | Arc Prod, 26, tesla, chains to 1 | 14 m | yes | Ninety credits, three seconds, bring forty. The cheapest unit in the game — and unlike a G.I. or a Conscript, his warhead actually hurts armour (0.90 vs Heavy). Against AIRCRAFT he is a line rifle like the other three and takes the same quarter-damage penalty |
 | Slagger | 380 | 7 s | Rookery | 115 | Infantry | 3.0 | Slag Charge, 74, HE, 2.6 m splash | 12 m | no | A satchel of molten slag. High explosive at 1.00 against Concrete makes him one of only two things the Reclamation can bring to a land map that actually hurts a building |
 | Tinker | 500 | 10 s | Rookery, Ore Sorter | 85 | Infantry | 3.5 | unarmed | — | — | Captures enemy and neutral structures outright, and repairs your own |
+| Dredger | 300 | 6 s | Rookery | 95 | Infantry | 3.0 | Arc Prod, 26, tesla, chains to 1 | 14 m | yes | **Crosses open water on his own.** The cheapest swimmer of the four, and the only one whose warhead hurts armour — but he is 210 credits dearer than the Picker he otherwise is |
 | Scrap Baron | 1500 | 20 s | Rookery, Spotter Mast | 470 | Infantry | 3.7 | Grinder Arc, 70, tesla, chains to 2 | 18 m | no | Commander. One alive at a time |
 
 The Scrap Picker is the reason this faction's early game feels different from everyone else's. Every
@@ -99,16 +102,25 @@ until it dies.
 
 ## Navy
 
-Built at the **Breaker Dock**.
+Built at the **Breaker Dock**, which only offers itself on a map with a real
+sea. **Every hull here is water-only** — the Scow and the Hauler stand off the
+beach and put their cargo on the sand rather than driving up it.
 
 | Unit | Cost | Time | Needs | HP | Armour | Speed | Weapon | Range | Air | What it is for |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Slag Scow **(locked)** | 850 | 12 s | Breaker Dock | 340 | Light | 7.2 | Scow Gun, 68, HE, 3.2 m splash | 32 m | no | A barge with a bow gun bolted to it. High explosive means it can actually hurt a shoreline base — **and it carries four infantry** |
+| Scrap Skimmer | 400 | 5 s | Breaker Dock | 160 | Light | 11.2 | Spit Coil, 30, tesla, chains to 1 | 16 m | yes | Recon. The cheapest and fastest-built hull in the game, 42 m of sight, and 160 hit points behind a coil that reaches sixteen metres |
+| Slag Scow | 850 | 12 s | Breaker Dock | 340 | Light | 7.2 | Scow Gun, 68, HE, 3.2 m splash | 32 m | no | **Four slots** *and* a bow gun. High explosive means it can hurt a shoreline base while it delivers |
+| Slag Hauler | 1100 | 14 s | Breaker Dock | 800 | **Heavy** | 5.0 | unarmed | — | — | **Eight slots**, on the only Heavy-armoured carrier in the game and the cheapest eight-slot hull going |
 | Reclaimed Hulk **(locked)** | 1800 | 22 s | Breaker Dock, Crucible | 820 | Heavy | 4.4 | Hulk Battery, 116 x2, HE, 4.4 m splash | 38 m | no | Somebody else's capital ship, welded back together. Heavy armour, high explosive, 38 m of reach, and no turret — you must point the whole ship |
 
-The Slag Scow is the closest thing the Reclamation has to a troop transport. It is also an armed
-warship, which makes it a better deal than it looks — but four seats against a Hover Transport's
-five, and you can only build it if you have water.
+**The Reclamation has no escort hull.** Every other army fields a dedicated
+gunned ship between its carriers and its capital ship; the Slag Scow does both
+jobs, badly and cheaply, which is the faction in one row. Four hulls off the
+dock against everyone else's five.
+
+The Scow used to be able to drive inland and shell a base with that gun. It
+keeps the gun and has lost the beach — a dock-built hull no longer crosses dry
+ground. The Reclaimed Hulk's **(locked)** is the Crucible, not the mission table.
 
 ## Structures
 
@@ -122,7 +134,7 @@ five, and you can only build it if you have water.
 | Spotter Mast | 1000 | 14 s | Ore Sorter | 700 | -40 | Reveals the minimap, sees 42 m, and opens the heavy coil |
 | Slag Heap | 150 | 5 s | Ore Sorter | 550 | -10 | +1500 to your bank cap |
 | Patch Yard | 800 | 10 s | Breaker Yard | 900 | -30 | Welds any hull that stops moving. The toughest repair structure in the game |
-| Breaker Dock **(locked)** | 1000 | 14 s | Ore Sorter | 1050 | -30 | Builds Reclamation hulls that float |
+| Breaker Dock | 1000 | 14 s | Ore Sorter | 1050 | -30 | Builds Reclamation hulls that float. **Must be founded on a coast** — the game refuses an inland site |
 | Crucible **(locked)** | 2000 | 24 s | Spotter Mast | 900 | -60 | Opens the siege hull, the Reclaimed Hulk and the Stormworks |
 
 Read the prerequisite column and you have the faction: **Foundry, Furnace, Ore Sorter, Breaker
@@ -142,12 +154,15 @@ equivalent of the shared-pool Gate to let your own column through.
 
 The Spitpost draws no power at all, so it fires through a total blackout. The Arc Pylon is the
 opposite kind of decision: 90 power, the heaviest single draw outside a superweapon, and it arrives
-a full tech tier before an Allied Prism Tower or a Pact Helios Spire because it hangs off the
+a full tech tier before an Allied Refractor Tower or a Pact Helios Spire because it hangs off the
 Spotter Mast rather than the Crucible. An early heavy defence that browns out your own base is a
-real trade — and the pylon then fires through the brownout it caused.
+real trade — and the pylon is the biggest draw in the first class the shed order touches, so it is
+also the first gun to go dark in the brownout it caused. Build the furnace before the pylon.
 
 Three chained arcs at 94 damage and 28 m, elevating, is also the closest thing the Reclamation has
-to anti-air. There is no dedicated AA turret.
+to anti-air. There is no dedicated AA turret — and since the four line rifles do a quarter damage to
+aircraft (see [Combat](/avihaymenahem/voltmarch/wiki/Combat)), the Arcspitter and the Scrap Skimmer
+are worth buying on purpose rather than trusting a Picker screen to sort it out.
 
 ## Superweapon
 
@@ -183,7 +198,8 @@ commander in the game — and it is the faction's real economic engine, not the 
 - Chained tesla arcs at 1.60 against infantry, hitting one to three extra targets per shot. Massed
   infantry simply stops existing.
 - Every hull turns a full radian per second faster than the equivalent enemy chassis.
-- Nothing in the armoury is power-gated. Your defences fire through a blackout.
+- No Reclamation gun is electric in the way a Tesla Coil is, so a shallow deficit never disarms you
+  the way it disarms the Pact. The Spitpost draws nothing and fires through a total blackout.
 - The Slaghurler's 42 m mortar ties for the longest reach of any weapon in the game, level with the
   Soviet Dreadnought's cruise battery.
 - Salvage Call turns your own losses back into credits.
@@ -197,8 +213,11 @@ commander in the game — and it is the faction's real economic engine, not the 
   Slagger, and both are slow, soft and have to stop or walk right up to it.
 - The frailest hulls in the game at every price point.
 - The weakest power plant in the game at 80. Your base is a sprawl of furnaces, and the Arc Pylon
-  alone eats more than one furnace produces.
+  alone eats more than one furnace produces — and goes dark first when it cannot.
 - No gate and no dedicated anti-air emplacement.
+- **No escort hull.** Four hulls off the dock where every other army gets five, and the gap is the
+  gunned ship that would screen a landing.
 - One superweapon against the shared-pool armies' two.
-- The Arcspitter, Slaghurler, Swarmhornet, the whole navy, the Crucible, the Arc Pylon and the
-  Stormworks are behind campaign unlocks on a fresh profile.
+- The Arcspitter, Slaghurler, Swarmhornet, the Crucible, the Arc Pylon and the Stormworks are behind
+  mission unlocks on a fresh profile. The navy is not: the Breaker Dock, its three lower hulls and
+  the Dredger are all day-one.

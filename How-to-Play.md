@@ -10,15 +10,26 @@ If you have played Command & Conquer, most of this will be familiar and you can 
 
 ## Starting a match
 
-The main menu offers **Tutorial**, **Skirmish**, **Multiplayer**, **Missions**, **Load Game**,
-**Replays**, **Options** and **Credits**.
+The main menu offers **Tutorial**, **Campaign**, **Skirmish**, **Multiplayer**, **Service Record**,
+**Load Game**, **Replays** and **Settings**. After the Tutorial is completed its menu item is hidden;
+**Settings → Gameplay → Training → Restore Tutorial** brings it back without erasing the rest of
+the profile. Service Record holds lifetime stats, faction wins,
+campaign medals and the honours collection; its **Missions** action opens the complete progression
+catalogue. The credits are a tab inside Settings.
 
-The **Tutorial** is a stepped, spotlit walkthrough that takes over the screen and points at the
-thing it is talking about. Fourteen steps, in order: Move The View, Find Your Way Home, Select A
-Unit, Select The Whole Group, Give A Move Order, Attack Move, Deploy The Construction Vehicle,
-Power Comes First, Build A Refinery, Watch The Money Arrive, Build Something That Produces, Produce
-A Unit, Set A Rally Point, How A Match Ends. It is the fastest way to learn the interface and it
-costs you nothing.
+**Campaign** is the story mode — authored operations with a briefing, a fixed map, fixed objectives
+and a medal. Thirty-seven of them, across four chapters:
+[Campaign](/avihaymenahem/voltmarch/wiki/Campaign) lists every one, and says why none of them
+advances your missions or unlocks.
+
+The **Tutorial** is a 26-step, spotlit field school that watches a real match and points at the
+thing it is talking about. Its first half covers camera movement, selection, control groups,
+orders, stances, formations, MCV deployment, power, ore, production and rally points. Its second
+half teaches the verbs that make VOLTMARCH distinct: garrisoning civilian cover, engineer capture,
+repair and sell, amphibious transports, commander abilities, base-wide powers, superweapons and
+veterancy. It runs on Contested Strait so the civilian and naval lessons have real targets, opens
+the complete training roster without changing your profile, and gives you 30,000 training credits
+so late-tech instruction is not an ore waiting room. Every lesson is still skippable.
 
 **Skirmish** is a single match against the computer. The setup screen has four blocks:
 
@@ -45,6 +56,9 @@ From a construction vehicle the 2,000 option is withheld: with no income until a
 
 **Map Seed** is worth knowing about. The same seed produces the same battle — same terrain, same
 ore, same everything. Set it deliberately if you want to replay a start.
+
+Skirmish game speed can be set as high as **2.5×**. The in-match speed binding cycles 0.5×, 1×,
+1.5×, 2× and 2.5×; multiplayer remains fixed at 1×.
 
 ---
 
@@ -119,6 +133,11 @@ Titled **MAP**. It draws terrain, water, ore in gold, your structures as territo
 as small blips, attack pings as expanding rings, and your camera's viewport as an outlined
 rectangle. Click it to jump the camera there; drag to scrub the camera across the field.
 
+Right-click it with units selected to issue the same contextual order as a battlefield
+right-click: move on ground, attack a visible hostile, capture with an engineer, repair a friendly
+target, and so on. Shift queues, Ctrl force-fires and Alt force-moves. In mixed co-op, a right-click
+that produces no unit order falls back to a teammate ping.
+
 Without a working Radar Dome it goes grey, the title is replaced by a red **NO RADAR**, and the
 field carries **RADAR OFFLINE / Build a Radar Dome**. It is not blank — you still see your own
 units and buildings. What you lose is the enemy.
@@ -138,23 +157,29 @@ With nothing selected it shrinks to a single line. That line is a live advisory,
 
 With something selected it shows the name (or **MIXED FORCE**), a count, a scrolling row of unit
 cards, four armour/damage/range/speed chips, and a health bar with the absolute total written
-over it. On the right of the head row you get, depending on what is selected:
+over it. A compact tactics strip beside the selection keeps stance and formation actions available
+without doubling the panel's height. Depending on what is selected you also get:
 
 - **Stance** — four buttons, covered below
 - **Relocate** — for exactly one owned structure; see [Base Building](/avihaymenahem/voltmarch/wiki/Base-Building)
 - **Ability** — for exactly one commander; prints the ability name when ready and a countdown
   in seconds while cooling
-- **Cargo / Unload** — for a transport; see [Units and Verbs](/avihaymenahem/voltmarch/wiki/Units-and-Verbs)
+- **Cargo / Unload** — for any selected hulls with a hold, summed across all of them; see
+  [Units and Verbs](/avihaymenahem/voltmarch/wiki/Units-and-Verbs)
+- **Evacuate** — for any selected structures with somebody garrisoned inside
+
+The tactics strip adds four formation diagrams whenever at least two mobile units are selected:
+**Line**, **Rectangle**, **V**, and **Triangle**. Clicking one immediately arranges the group around
+its current centre. Later group moves preserve the resulting shape; **Scatter** deliberately breaks it.
 
 ### Objectives (top right) and toasts (top left)
 
 The objectives panel lists optional side goals — *Ore Quota*, *Draw Blood*, *Field Promotion* and
 so on — with progress bars. They are not win conditions. They feed progression.
 
-Toasts are the entire message surface. There is no separate EVA subtitle strip: every announcement
-— *Unit ready*, *Insufficient funds*, *Low power*, *Base under attack*, *Silos needed*,
-*Radar offline*, *Cannot deploy here* — arrives as a chip in the top-left corner, colour-coded,
-and repeats within six seconds merge into one chip with a counter rather than stacking up.
+Toasts carry battlefield alerts and repeat events merge into one colour-coded chip rather than
+stacking up. Spoken EVA and unit responses also have a dedicated bottom-centre subtitle strip when
+**Voice Subtitles** is enabled, so captions never displace an attack warning or objective update.
 
 ---
 
@@ -197,7 +222,7 @@ The rules, in priority order:
 | An enemy structure | An engineer | Capture |
 | An enemy | Anything armed | Attack |
 | An enemy | Nothing armed | Walk there anyway |
-| Your own transport | Infantry | Board it |
+| Your own hull with a hold | Infantry, plus any vehicles selected with them | Board it — and the hull comes to the shore to collect them |
 | A neutral civilian structure | An engineer | Capture it permanently |
 | A neutral civilian structure | Infantry | Garrison it |
 | A damaged friendly structure | An engineer | Walk in and repair it |
@@ -261,7 +286,7 @@ A **Barracks** (500 credits) unlocks infantry and, more importantly, unlocks wal
 faction's cheap defensive emplacement.
 
 The AI's own opening for the Allies and Soviets is: power plant, refinery, barracks, war factory,
-a second power plant, radar, ore silo, battle lab. It is a perfectly good opening for you too.
+a second power plant, radar, ore silo, proving ground. It is a perfectly good opening for you too.
 
 ### Minute three to eight — an army and a second harvester
 
@@ -276,7 +301,7 @@ credits of storage.
 
 ### Minute eight onward — tech and pressure
 
-The **Battle Lab** (2,000 credits, needs Radar) opens the top of every tab at once — the
+The **Proving Ground** (2,000 credits, needs Radar) opens the top of every tab at once — the
 specialist tank, the specialist defence, the capital ship, and the superweapons. The tree is
 deliberately shallow: three tiers, never four.
 

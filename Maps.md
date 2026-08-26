@@ -17,13 +17,13 @@ This page covers what the ground does to your army. For what you build on it see
 | Map size | 512 × 512 m |
 | Navigation grid | 128 × 128 cells of 4 m |
 | Dead border | 2 cells (8 m) on every edge — nothing may enter it |
-| Players | **4** on five maps, 2 on the other five |
+| Players | **4** on four maps, 2 on the other three |
 | Start separation | ~193 m on the diagonal |
-| Impassable to tracked vehicles | 21.9–29.7 % on the seven landlocked maps; 43.9–54.7 % on the three with a sea |
-| Buildable ground | 66.9–74.1 % landlocked; 49.0–51.4 % on the coastal pair, 30.7 % on Sunder Atoll |
+| Impassable to tracked vehicles | 21.6–27.3 % on the four landlocked maps; 40.8–54.6 % on the three with a sea |
+| Buildable ground | 68.5–74.1 % landlocked; 49.0–51.4 % on the coastal pair, 30.7 % on Sunder Atoll |
 
-Five maps seat four armies — Temperate Valley, Airbase Flats, Industrial Grid, Glacier Shelf and
-Sunder Atoll. The other five are two-army. Every figure above was measured through the real
+Four maps seat four armies — Temperate Valley, Airbase Flats, Industrial Grid and
+Sunder Atoll. The other three are two-army. Every figure above was measured through the real
 generator on the shipped lobby row: the map's preset, biome, pinned `mapSeed` and its own army
 count, which matters because the start shelves are levelled per army and a map seating four is a
 measurably different piece of ground from the same seed seating two.
@@ -42,16 +42,18 @@ Around each construction vehicle the scenario reserves 13 m of ground and around
 
 ---
 
-## 2. The ten battlefields
+## 2. The seven battlefields
 
-Three ship open. The other seven are earned — see [Campaign](/avihaymenahem/voltmarch/wiki/Campaign).
+Three ship open. The other four are earned — see [Campaign](/avihaymenahem/voltmarch/wiki/Campaign).
 
-The last three arrived in v2.6.0 for a reason worth knowing: the five missions that used to pay
-out commander powers needed something real to grant once the powers became an in-match purchase,
-and "another battlefield" is a reward the lobby actually consumes. Each reuses an existing
-terrain preset at a **player count or a light the roster did not previously offer**, on its own
-landform roll — a preset is a balance surface, and inventing three would have been a different
-release.
+It was ten. Saltpan Reach, Foundry Line and Glacier Shelf arrived in v2.6.0 as payloads — the five
+missions that used to grant commander powers needed something real once the powers became an
+in-match purchase — and each one reused an existing terrain preset **verbatim**, on its own landform
+roll. That was the point at the time: a preset is a balance surface, so cloning three was cheaper
+than tuning three. It is also why they went. Every balance number a preset carries — relief, cliffs,
+water, scatter, urban density, ore richness, props — was identical to a map already in the list, so
+the lobby was selling a reroll of a battlefield you already owned as a reward for a long mission.
+The three missions that paid them were retired with them.
 
 | Map | Biome | Character | Ore richness | Water | Unlocked by |
 | --- | --- | --- | --- | --- | --- |
@@ -62,16 +64,13 @@ release.
 | **Contested Strait** | Temperate | Temperate land, coast prop mix | 0.80 | **24.3 %** | Blitz — win inside 15 minutes |
 | **Coral Shore** | Temperate | Densest prop cover in the game | 0.75 | **26.4 %** | Total Mobilisation — build 750 units |
 | **[Sunder Atoll](/avihaymenahem/voltmarch/wiki/Sunder-Atoll)** | Temperate | **Four islands, no land route.** 4 players | 0.80 | **53.8 %** | free |
-| **Saltpan Reach** | Arid | The arid flats cut to 2 players, at dusk | **1.00** | none | Armour Column — destroy 250 vehicles |
-| **Foundry Line** | Urban | The industrial grid head to head, at noon. 2 players | **0.70** | none | Hostile Takeover — capture 10 structures |
-| **Glacier Shelf** | Snowbound | High relief opened up for **4 players** | 0.90 | negligible | Continental Yield — mine 1,000,000 ore |
 
 Ore richness is a multiplier on the 900-unit-per-cell ceiling, so a field on Airbase Flats holds
 roughly **43 % more ore per cell** than the same field on Industrial Grid. That difference compounds
 over a long match and it is the single biggest map-level economic variable.
 
-> **Read the water column carefully.** Seven of the ten are landlocked and mean it. Two carry a
-> quarter of the map in open sea. The tenth is more than half water and has no land route at
+> **Read the water column carefully.** Four of the seven are landlocked and mean it. Two carry a
+> quarter of the map in open sea. The seventh is more than half water and has no land route at
 > all — see §6.
 
 ---
@@ -160,12 +159,12 @@ A 6 m step across a 1 m sample is about an 80° face, so **every terrace edge is
 | Hover | 1.00× (immune) | 1.00× |
 | Naval / Air | n/a | n/a |
 
-Wheeled hulls — the Multigunner IFV, the Arcspitter, the Grinder, the Scrapjaw, the Yardcrawler —
+Wheeled hulls — the Sabre IFV, the Arcspitter, the Grinder, the Scrapjaw, the Yardcrawler —
 pay double to cross broken ground and are the units most rerouted by it. Tracked hulls barely
 notice. Hover ignores slope entirely, which is the Meridian Pact's quiet mobility advantage.
 
 > **Slope does not slow you down, it reroutes you.** Maximum speed is written once from the unit
-> definition and nothing else ever touches it. A Grizzly on a hillside travels at exactly the same
+> definition and nothing else ever touches it. A Warden on a hillside travels at exactly the same
 > metres per second as one on a lawn. What changes is that the flow field steers the column around
 > the hillside — so terrain costs you *distance*, not *velocity*.
 
@@ -198,8 +197,8 @@ Three rules, and they do not agree with each other in the way you would expect:
    and rejects the shot if the ground rises more than 0.9 m above the sight line. A ridge between you
    and a tank means the tank is visible and unshootable.
 3. **Arcing shells ignore rule 2.** Anything firing `Shell`-class ordnance — the Slaghurler's mortar,
-   the Kite Corvette's and Slag Scow's guns, the Slagger's satchel, naval deck guns — lobs over
-   cover. That is the entire point of them.
+   the Sun Cutter's, Kite Corvette's and Slag Scow's guns, the Slagger's satchel, naval deck guns —
+   lobs over cover. That is the entire point of them.
 
 **There is no high-ground bonus.** No range bonus, no damage bonus, no accuracy bonus. Searching the
 combat, damage and targeting code for one finds nothing. Range is measured on the ground plane, so
@@ -214,7 +213,7 @@ are solid.
 **Crushing flattens scenery — and soldiers.** A vehicle with a crush level moving above 0.6 m/s
 fells trees and shrubs under the front 70 % of its hull, permanently for the match, and kills any
 enemy infantryman it drives over. Boulders and rocks are solid instead and will stop a column. Six
-hulls crush: the Grizzly, the Rhino, the Apocalypse, the Ore Harvester, the Grinder and the
+hulls crush: the Warden, the Anvil, the Sledge, the Ore Harvester, the Grinder and the
 Scrapjaw. The whole Meridian Pact hovers and crushes nothing. See
 [Units and Verbs](/avihaymenahem/voltmarch/wiki/Units-and-Verbs#crushing-infantry) for the full rule.
 
@@ -224,13 +223,24 @@ slowly and in single file, which is the one situation where being crushable stop
 
 ---
 
-## 6. Water — three seas and seven dry maps
+## 6. Water — three seas and four dry maps
 
 Water sits at a flat 2.0 m. Below it, ground units simply cannot go; there is no shallows, no wading,
-no depth gradient in the navigation grid. Hover units cross land and water alike. Naval hulls can
-*only* be on water. Aircraft ignore all of it.
+no depth gradient in the navigation grid. Hover units cross land and water alike. Aircraft ignore all
+of it. **Every hull a shipyard builds can *only* be on water** — carriers included, so a landing is
+made from open water onto the sand rather than by driving the hull up the beach.
 
-**Three of the ten maps carry a real sea. Seven are landlocked.** All ten measured straight off the
+Two things cross under their own power without hovering or flying: the **Sandskiff**, which is
+gated on a land structure, and the four **swimmer infantry** — Frogman, Naval Infantry, Tidewalker,
+Dredger — who are built at a barracks rather than a dock and are therefore offered on a dry map too.
+
+**No sea means no naval content is offered at all.** On a landlocked map the four docks and the
+eighteen hull types behind them are left out of the sidebar entirely rather than shown and refused —
+and so is anything whose prerequisite chain runs through a dock. The measure is 300 cells in the
+largest connected navigable body: the dry maps top out at 14, the three seas carry 3,622 to 7,784,
+and the threshold sits in the gap with a decade of margin on each side.
+
+**Three of the seven maps carry a real sea. Four are landlocked.** All seven measured straight off the
 generator on their shipped lobby row — preset, biome, pinned `mapSeed` and the map's own army count:
 
 | Map | Water | Largest single body | Navigable for ships |
@@ -239,16 +249,13 @@ generator on their shipped lobby row — preset, biome, pinned `mapSeed` and the
 | Airbase Flats | 0.00 % | none | none |
 | Frozen Sector | 0.16 % | 14 cells (~224 m²) | nothing usable |
 | Industrial Grid | 0.00 % | none | none |
-| Saltpan Reach | 0.00 % | none | none |
-| Foundry Line | 0.00 % | none | none |
-| Glacier Shelf | 0.23 % | 21 cells (~336 m²) | nothing usable |
 | **Contested Strait** | **24.3 %** | **3,973 cells (~63,600 m²)** | **3,622 cells** |
 | **Coral Shore** | **26.4 %** | **4,319 cells (~69,100 m²)** | **3,952 cells** |
 | **Sunder Atoll** | **53.8 %** | **8,798 cells (~141,000 m²)** | **7,784 cells** |
 
-The seven dry maps are dry because nothing declares a shoreline for them, and the biome noise alone
-only ever produces puddles — the largest anywhere is 21 cells, smaller than a war factory. That is
-the correct answer for those seven. It used to be the answer for all six maps that existed then,
+The four dry maps are dry because nothing declares a shoreline for them, and the biome noise alone
+only ever produces puddles — the largest anywhere is 14 cells, smaller than a war factory. That is
+the correct answer for those four. It used to be the answer for all six maps that existed then,
 which is what made the naval arm unreachable.
 
 **Do not read the puddle rows as stable.** A start shelf is a levelled disc, so the army count a map
@@ -280,9 +287,12 @@ both — 99.8 % of every navigable cell is in the main expanse — so a fleet ca
 portaging. Amphibious hover movement finally has something to be amphibious across, and it is the
 one chassis that can contest both the sea and the shore.
 
-> **A caveat worth knowing.** Nothing forces a Naval Yard to be built on the coast. You can found
-> one in the middle of the map, and the game will let you; it just will not put your hulls anywhere
-> useful. Build it on the beach.
+> **A yard must be on the coast, and the game enforces it.** All four docks carry a placement rule
+> that demands eight navigable water cells within 24 m of the footprint, and an inland site is refused
+> outright with *Must be founded on the coast* — or, on a landlocked map, with a different sentence,
+> *No navigable water on this battlefield*, because there is nowhere to move the ghost to. The rule and the launch search are two statements of one fact:
+> a hull leaves the yard onto water, so a yard with no water beside it would be a permanently
+> stalled production queue. This page used to say nothing stopped you; something does.
 
 ---
 
@@ -321,10 +331,11 @@ quickly. Cells under 14 ore round down to bare ground, so the visible edge of a 
 edge.
 
 **Fields regrow.** A cell recovers 0.6 ore per second, but only once the cell between it and the
-field's centre node is at least 30 % full, and the node itself regrows three times faster. Mine the
-near edge and it comes back first; strip the field to the rim and the regrowth has a long walk out.
-A field is therefore renewable at a rate you can outpace but not exhaust, provided you leave it
-alone occasionally.
+field's centre node is at least 2.5 % full, and the node itself regrows three times faster, because
+nothing upstream can feed it. Recovery therefore rolls outward from the middle: mine the near edge
+and it comes back first. A field stripped to bare ground and then left completely alone is about a
+fifth back after two minutes and effectively full after twenty. A field is renewable at a rate you
+can outpace but not exhaust, provided you leave it alone occasionally.
 
 Practical consequence: **the contested midpoint field is the map's tempo control.** Holding it is
 worth roughly a third of the map's total income, and it is the one patch neither player can defend
@@ -347,7 +358,7 @@ one.
 | Dud | 8 % | It was ammunition — 45 % of the finder's max HP, 5 m splash |
 
 Crates are the reason an early cheap scout pays for itself twice. They spawn on passable, dry,
-unoccupied ground, and after ten minutes a single credit crate is worth more than a Grizzly.
+unoccupied ground, and after ten minutes a single credit crate is worth more than a Warden.
 
 ---
 
@@ -355,16 +366,18 @@ unoccupied ground, and after ten minutes a single credit crate is worth more tha
 
 Two mirrored settlements of three neutral buildings sit on the **perpendicular bisector of the lane
 between the two openings** — the only line on the map where a point is equally far from both armies,
-whatever the generator did to the start shelves. Each hamlet is 62 m off the midpoint, which puts it
-about 115 m from each start: outside anybody's build radius, outside the sight of anything standing
-in a base, and clear of the contested ore patch on the midpoint itself.
+whatever the generator did to the start shelves. Their exact layout now varies with the map seed:
+the pair sits **54–69 m** either side of the midpoint, slides up to 8 m along the lane, and uses
+**14–20 m** of internal spread. The two sides remain mirrored, so the variation changes the fight
+without giving one opening a shorter capture route. Both stay outside the home build radius and
+clear of the contested midpoint ore.
 
 **Two of them, and you cannot hold both.** One hamlet would be a race the army whose ore field
 happens to lie that way simply wins. Two is a decision.
 
-Each hamlet is a derrick on the crossroads with the two garrisonable blocks flanking it about 23 m
-out — close enough that a squad holding the derrick sits inside the other two buildings' field of
-fire.
+Each hamlet is a derrick with two garrisonable blocks flanking it. A nearby forward build pad is
+kept clear of decorative props, giving the winner room to turn a captured settlement into an
+outpost instead of capturing three buildings they cannot sensibly build around.
 
 | Structure | Footprint | HP | What it is for |
 | --- | --- | --- | --- |
@@ -398,7 +411,7 @@ anything; only the holder at each interval is paid.
 ### Garrisoning generally
 
 You can also garrison your own unarmed, non-production structures with a footprint of at least
-2 × 2 cells — the **Power Plant**, the **Battle Lab** and the **Repair Depot**, plus each faction's
+2 × 2 cells — the **Power Plant**, the **Proving Ground** and the **Repair Depot**, plus each faction's
 equivalents. The Ore Silo is 1 × 1 and is refused as too small; anything that builds, refines or
 carries a radar is refused as a production structure; anything with a gun is refused because it does
 not need the help.

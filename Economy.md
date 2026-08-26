@@ -35,16 +35,29 @@ looks bare, it is bare.
 Ore grows back, slowly and from the middle outward.
 
 Every field has a **node cell** at its centre, and every other cell knows its upstream neighbour —
-the one step nearer the node. A cell only regrows once its upstream neighbour is at least **30%
+the one step nearer the node. A cell only regrows once its upstream neighbour is at least **2.5%
 full**. The node itself regrows at three times the base rate, because nothing upstream can feed it.
 
-The base rate is **0.6 ore units per cell per second**. That means a stripped cell takes about
-twenty-five minutes to refill on its own, and it will not even start until the cell between it and
-the centre has recovered.
+The base rate is **0.6 ore units per cell per second**, and the gate above is what turns that into a
+wave rolling out from the middle rather than the whole patch fading back in at once.
 
-The practical consequence: **a patch mined from the near edge fills back in; a patch stripped to
-the rim takes a very long time to reach the rim again.** Which field you expand to is a real
-decision, not a lookup of which is closest.
+Measured on a field stripped to bare ground and then left completely alone:
+
+| Left alone for | Recovered |
+| --- | --- |
+| 1 minute | 4 % |
+| 2 minutes | 20 % |
+| 5 minutes | 58 % |
+| 10 minutes | 86 % |
+| 20 minutes | 99 % |
+
+So **a patch mined from the near edge fills back in behind you**, and a patch stripped to the rim
+comes back from the middle outward — you can go home and return to it.
+
+What a recovering field will *sustain* is the part that keeps expansion worth paying for. Its output
+peaks early and then collapses as the cells cap out: about **60 ore a second two minutes in**, which
+is roughly three harvesters' worth, down to **13 a second at ten minutes**, which is half of one.
+A field you left alone is a good place to come back to. It is not a second economy.
 
 ---
 
@@ -161,7 +174,7 @@ A queued item accumulates cost as it builds. Two consequences follow, and both a
    advances 40% of its increment. Build speed tracks income, which is what makes a refinery feel
    like a build-speed upgrade rather than just a bigger number.
 2. **Cancelling refunds exactly what you have paid so far** — never the full cost, never a
-   percentage. Queue an Apocalypse Tank, cancel it at 90%, and you are out nothing but the time.
+   percentage. Queue a Sledge Tank, cancel it at 90%, and you are out nothing but the time.
    Queueing things you may not want is genuinely free.
 
 Only when you pay *literally nothing* for longer than about half a second does a queue flip to
@@ -176,7 +189,7 @@ Other ways credits move:
 | --- | --- |
 | Selling a structure | **half** the build cost. A half-built structure refunds against the fraction actually built, so place-sell-repeat cannot print money |
 | Relocating a structure | costs **35%** of its build cost, minimum 50 credits, refunded in full if the move fails |
-| Repairing a structure | **0.25 credits per hit point**, charged continuously while the wrench is on |
+| Repairing a structure | **0.25 credits per hit point**, paid in half-second pulses after 3 seconds out of combat |
 | Repairing a vehicle at a depot | the same 0.25 per hit point |
 
 ---

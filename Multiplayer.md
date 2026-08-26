@@ -2,13 +2,12 @@
 
 > ## Read this first
 >
-> **There is no public match server.** The multiplayer relay is written, tested and shipped as source
-> in this repository, and it is **not deployed anywhere**. The published build of the game connects to
-> nothing: the Multiplayer button on the main menu is disabled, with the hint *"No match server is
-> configured for this build."*
+> **The public relay is live.** Open the current browser build at
+> [play.voltmarch.com](https://play.voltmarch.com/). It connects to
+> `wss://relay.voltmarch.com/ws`, and the title screen probes that relay before enabling Multiplayer.
 >
-> Head-to-head play works, and works well, **if you run the relay yourself on your own machine or your
-> own server**. It is not currently something you can click on and find an opponent through.
+> If the relay is unavailable, Multiplayer stays disabled rather than opening a dead lobby. The
+> source and deployment templates remain in this repository for local development and self-hosting.
 >
 > Everything below describes what happens when you do run one.
 
@@ -16,9 +15,11 @@
 
 ## 1. What multiplayer is
 
-Deterministic lockstep over a relay. Both clients run the *same* simulation from the same seed, and
-the only thing that crosses the network is each player's commands. The server forwards turn frames
-and **runs no game code at all** — it has no idea what a tank is, and it cannot be asked to grant one.
+Deterministic lockstep over a relay. Two human clients run the *same* simulation from the same seed,
+and the only thing that crosses the network is their commands. A match may contain two human armies
+and up to two AI armies: the server owns that logical seat plan while the clients still run every
+simulation entity. The server forwards turn frames and **runs no game code at all** — it has no idea
+what a tank is, and it cannot be asked to grant one.
 
 The consequences are worth understanding, because they explain most of the rules on this page:
 
@@ -42,13 +43,13 @@ npm run dev        # the game, on http://localhost:5173
 npm run server     # the relay, on ws://localhost:8787/ws
 ```
 
-The client resolves its relay address in this order: `?relay=` on the URL → a saved address in
-`localStorage` → a `VITE_RELAY_URL` baked in at build time → **`ws://localhost:8787/ws` if and only
+The client resolves its relay address in this order: `?relay=` on the URL → the platform settings
+store → a `VITE_RELAY_URL` baked in at build time → **`ws://localhost:8787/ws` if and only
 if the page is served from `localhost` or `127.0.0.1`** → nothing.
 
-That last fallback is why multiplayer works out of the box in local development and nowhere else.
-The published build is served from a public host, so it falls through to nothing and the menu button
-greys out.
+That last fallback makes multiplayer work out of the box in local development. The published build
+does not rely on it: GitHub Actions bakes `wss://relay.voltmarch.com/ws` into the game served from
+`play.voltmarch.com`.
 
 Before it lets you into the lobby the client probes the relay — it opens a socket, greets it, and
 requires an answer within four seconds. A relay that is not running produces *"the match server is
@@ -66,25 +67,43 @@ hostnames.
 
 Opening the Multiplayer screen connects immediately, before you touch anything.
 
-**Left column — your side.** Pick a faction. Then either:
+**Left column — your side.** Choose a 2–20 character commander name and a faction. Names accept
+Unicode letters and numbers plus spaces, `_`, `.`, and `-`; they are normalized and checked again by
+the relay. Then either:
 
-- **Host a match.** Choose a battlefield from the map list and a visibility: *Public* puts the room in
-  the browser, *Invite only* gives you a six-character code to send to one person. Codes are
-  single-use, expire after ten minutes, and are drawn from an alphabet with no `0/O`, `1/I/L` or
-  `U/V` in it, so they can be read aloud.
+- **Host a match.** Choose a format — head-to-head 1v1, co-op 2v1 AI, or co-op 2v2 AI — then choose
+  the human and AI factions, each AI difficulty, a compatible battlefield and a visibility.
+  *Public* puts the room in the browser; *Invite only* gives you a six-character code to send to one
+  person. Codes are single-use, expire after ten minutes, and omit easily confused characters.
 - **Join with a code.** Type the six characters and press Enter.
 
-**Right column — open matches.** A live, pushed list of public rooms with map, faction and age, plus
-two local filters and a **Quick Match** button. Quick Match is a one-slot queue: the first player
-waits, the second starts a match immediately. There is no rating and no matchmaking beyond that.
+**Right column — open matches.** A live, pushed list of public rooms with map, faction, format and
+age, plus two local filters and a **Quick Match** button. Quick Match deliberately remains a 1v1
+queue: the first player waits, the second starts a match immediately. There is no rating and no
+matchmaking beyond that.
 
 **Joining starts the match at once.** There is no waiting room, no ready check, no host kick and no
 lobby chat. The moment a second player enters, the room is deleted and the match begins.
 
-**Matches are strictly 1v1.** There are no teams, no free-for-all, no AI slots and no spectators.
+Mixed matches always use two allied humans against one or two allied AIs. Each human client hosts
+one AI brain at most, and those orders travel through the relay exactly like human commands. This is
+co-op against AI, not shared control: every army still has one logical owner.
 
-**There are no player names.** Every string you see in the lobby is derived from a map id or a faction
-index — never from anything another person typed. You are *You*; the other player is *Opponent*.
+Commander names appear in the public room list, live army labels, chat, end-screen opponent data and
+new replay headers. Older replays remain readable and fall back to faction names.
+
+### In-match communication
+
+- Press **Enter** during a live match to open the compact chat field. Enter sends; Escape cancels.
+  Messages are one line, capped at 180 characters and rate-limited by the relay.
+- With units selected, **right-click the minimap** to issue the same contextual order as a
+  battlefield right-click. Visible targets resolve to attack, capture, repair or the other valid
+  verb; ground resolves to movement, and Shift/Ctrl/Alt retain their queue and force modifiers.
+- In mixed co-op, a minimap right-click that produces no valid unit order becomes an expanding ring
+  for the human teammate. The relay sends it only to the sender's team. A duel has no teammate, so
+  that fallback ping is disabled there.
+- Chat and map pings are presentation messages. They do **not** enter `WireCommand`, the delayed turn
+  stream, checksums or replay commands; losing one cannot desynchronise a match.
 
 ---
 
@@ -92,20 +111,24 @@ index — never from anything another person typed. You are *You*; the other pla
 
 | Setting | In a PvP match |
 | --- | --- |
-| Opponent | The other player. No AI. |
-| Difficulty, personality | Not offered — there is no AI to configure |
+| Opponents | One human in a duel, or one/two AI armies in mixed co-op. AI takes over a departed human army. |
+| Difficulty, personality | Each hosted AI has a selectable difficulty; personalities are not offered. |
 | Starting credits | Forced to **10,000** on both clients |
 | Game speed | Forced to **1×** |
 | Opening | Forced to the **construction vehicle** start |
-| Unlocks | **Suppressed entirely.** Both players can build everything, including aircraft, superweapons and the naval arm. |
+| Unlocks | **Suppressed entirely.** Both players can build everything, including aircraft and superweapons. |
 | Pause | Does not exist. The pause menu opens over a still-running simulation. |
 
 Because gating is lifted, a PvP match is the only place you will see the whole roster without having
-ground the mission table out — including the six superweapons, all four aircraft and every commander
-power. Every one of those goes through the same command bus as a right-click, so they resolve
-identically on both machines and record correctly into a replay. The five commander powers are NOT
-in that list any more and never needed to be: they are bought from a Command Post with credits both
-players can see, so they were never gated by the profile in the first place.
+ground the mission table out — including the six superweapons and all four aircraft. Both go through
+the same command bus as a right-click, so they resolve identically on both machines and record
+correctly into a replay.
+
+Two things are NOT in that list any more and neither needed to be. **The five commander powers** are
+bought from a Command Post with credits both players can see, so they were never gated by the
+profile. **The navy** is not gated either: docks, hulls and the swimmer infantry are day-one in a
+skirmish too, and a lockstep match is exactly why — a profile-based refusal lands on one machine and
+not the other, and content required to reach the enemy is the worst possible thing to hang that on.
 
 Unlock suppression is not a convenience, it is a correctness requirement: the gate is consulted while
 the world is being built, and it answers from the *local* profile. Two players with different mission
@@ -123,8 +146,10 @@ progress would build different starting armies and diverge before either of them
 | Lookahead | 4 turns |
 
 Your commands are collected, sent at the end of a turn, and executed two turns later on both
-machines simultaneously. The 200–300 ms of input delay is not lag — it is the mechanism, and it is
-constant regardless of your ping.
+machines simultaneously. In mixed co-op each socket merges its human commands with the commands of
+its assigned AI seat before submitting the frame. The relay accepts a logical player id only when
+that id is in its server-owned control list for that socket. The 200–300 ms of input delay is not
+lag — it is the mechanism, and it is constant regardless of your ping.
 
 **The step gate stalls; it never skips.** If your opponent's commands for a turn have not arrived, the
 simulation stops and waits. Tick N is tick N whenever each machine gets there; executing a turn
@@ -150,18 +175,19 @@ that fails validation on the client, an unparseable frame. In each case the matc
 the command being silently dropped, because dropping it on one machine and not the other is a desync
 with no findable cause.
 
-**There is no reconnection.** A dropped socket ends the match. This is stated in the source as a
-deliberate v1 scope decision, not an oversight.
+**There is no reconnection.** Catching a dropped client up still requires replaying every missed
+turn, so that client stops locally. The surviving match no longer ends: the relay retires the dead
+command source and delegates both the departed human army and any AI seat that socket hosted. The
+remaining client runs those brains through the same command bus.
 
 | What happens | Result |
 | --- | --- |
-| Your opponent's socket drops | You keep playing — the relay fills their turns with blanks — and see *"Opponent disconnected — 30s"* |
-| …and they do not come back | After the 30-second grace, **you win**: *"Your opponent disconnected. The match is yours."* |
-| Your opponent stops sending but still answers pings | After 15 seconds of silence it is treated as a disconnect and the same grace runs |
-| Your opponent quits cleanly | The same 30-second countdown runs. There is no instant resignation. |
+| The other socket drops | Its human seat and hosted AI seats are delegated immediately; AI command takes over. |
+| The other socket stops sending but still answers pings | After 15 seconds of silence it receives the same takeover. |
+| The other player quits cleanly | Its human army and hosted AI work are handed over immediately. |
 | **Your** socket drops | The match stops and is **scored as a loss for you** |
 
-There is no AI takeover, no pause-on-disconnect and no rejoin.
+There is AI takeover for the survivor, but still no pause-on-disconnect or rejoin.
 
 ---
 
@@ -169,13 +195,14 @@ There is no AI takeover, no pause-on-disconnect and no rejoin.
 
 Stated plainly, because it is quicker than finding out:
 
-- No public or hosted match server.
-- No reconnect, and no rejoin after a drop.
+- The hosted service is anonymous; it has no account or social layer.
+- No reconnect or rejoin after a drop; the survivor continues against AI.
 - No spectators or observers.
-- No teams, no 2v2, no free-for-all — 1v1 only.
-- No chat, pings, emotes, taunts or player names.
+- No four-human 2v2, online free-for-all or shared army control. Mixed 2v1/2v2 is two humans versus AI.
+- No emotes, taunts, friend list or account-backed identity. Commander names are local handles.
 - No ranking, rating, ladder or leaderboard.
 - No lobby ready-check, host kick or map veto.
+- No AI personalities and no co-op Quick Match queue.
 - No pause.
 - No "waiting for opponent" indicator.
 - No persistence of anything: rooms, matches and queue positions live in the server process and are
@@ -211,10 +238,9 @@ Every one of these is an environment-variable override on the relay, and these a
 | Room-browser idle timeout | 60 s |
 | Invite code lifetime | 10 minutes, single use |
 | Match lifetime | 2 hours |
-| Disconnect grace | 30 s |
 | Peer silence before disconnect | 15 s |
 | Maximum message size | 64 KB |
-| Commands per turn | 32 (a turn over the cap is emptied, not truncated) |
+| Commands per turn | 128 (a turn over the cap is emptied, not truncated) |
 | Entities per command | 100 |
 | Room list length | 60 shown, true total reported |
 
@@ -232,7 +258,8 @@ Practical notes for a two-machine test on a LAN:
    the plaintext socket.
 3. Point the second machine at the relay with `?relay=ws://<host>:8787/ws`.
 4. Set `VM_REQUIRE_BUILD` to the version both machines are running.
-5. Expect 200–300 ms of input delay by design, and expect a freeze rather than a warning if one side
+5. Host a duel or mixed co-op room; Quick Match remains a duel queue.
+6. Expect 200–300 ms of input delay by design, and expect a freeze rather than a warning if one side
    hitches.
 
 The determinism itself is well covered — there is a cross-engine desync probe with a committed

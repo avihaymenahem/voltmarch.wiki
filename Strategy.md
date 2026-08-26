@@ -101,7 +101,7 @@ survive an early rush with nothing on the field.
 **The Reclamation.** Scrap Furnace → **Rookery** → Ore Sorter → Scrap Furnace → Breaker Yard →
 Spotter Mast. Same shape, and for the same reason: three Scrap Pickers cost 270 credits and nine
 seconds. The Breaker Yard is 1,900/22 s against everyone else's 2,000/24, and a Grinder is 600/9 s
-against a Grizzly's 700/11 and a Rhino's 900/13. The Reclamation's whole case is that it arrives
+against a Warden's 700/11 and an Anvil's 900/13. The Reclamation's whole case is that it arrives
 first and arrives again.
 
 The Reclamation's bill comes later: a full base (Foundry, Sorter, Rookery, Breaker Yard, Spotter,
@@ -161,7 +161,7 @@ cap entirely — you begin the match **over** it, and every credit your first ha
 destroyed until you have spent back down below 10,000. Spend fast or build silos early.
 
 **Money is paid by the drip.** A queued item accumulates only what you can afford this tick, and
-cancelling refunds exactly what was paid — never a percentage. Queueing an Apocalypse and cancelling
+cancelling refunds exactly what was paid — never a percentage. Queueing a Sledge and cancelling
 it at 90 % costs nothing but the time. Use the queue as a bank when you are saving for a structure.
 
 **Extra factories are build speed, not extra queues.** All Barracks feed one infantry queue; each
@@ -175,7 +175,7 @@ speed upgrade, not a second production line.
 Fog of war is a flat circle stamp. **Terrain does not block vision** — a unit at the bottom of a cliff
 sees exactly as far as one on top of it. Structures see 3 m further than their listed sight.
 
-Sight radii worth knowing: Radar Dome 44 · Oculus 46 · Spotter Mast 42 · Kestrel 36 · Multigunner IFV
+Sight radii worth knowing: Radar Dome 44 · Oculus 46 · Spotter Mast 42 · Kestrel 36 · Sabre IFV
 32 · Sandskiff 32 · Arcspitter 28 · Attack Dog 26 · Wayfarer 26 · G.I. 24 · Conscript 22 · Scrap
 Picker 22.
 
@@ -188,7 +188,8 @@ What to look for, in order:
 1. Which corner the enemy took — start slots rotate with the seed, so do not assume.
 2. Whether the **midpoint ore field** is contested yet. It is roughly a third of the map's income and
    neither player can defend it from home.
-3. **Which hamlet they went for.** There are two, 62 m either side of that midpoint. If their
+3. **Which hamlet they went for.** There are two mirrored settlements roughly 54–69 m either side
+   of that midpoint, with a small seed-driven lane shift. If their
    engineer is walking to one, the other is free — and if both derricks are theirs, you are losing
    30 credits a second you are not paying for.
 4. The count of enemy refineries. Two means they are teching; one means they are massing.
@@ -220,8 +221,8 @@ Multiply the weapon's raw damage by the cell.
 
 Read the shape:
 
-- **Small arms cannot fight vehicles.** 0.10 against heavy armour. A lone G.I. needs eighty seconds
-  to kill a Rhino Tank and one hundred and fifty-three to kill an Apocalypse.
+- **Small arms cannot fight vehicles.** 0.10 against heavy armour. A lone G.I. needs **100 seconds**
+  to kill an Anvil Tank and 191 to kill a Sledge.
 - **Autocannon owns light armour** and is helpless against heavy (0.35) and against buildings (0.35).
 - **AP owns tanks** and wastes itself on infantry (0.35).
 - **HE is the building-killer** and the only warhead at 1.00 against concrete.
@@ -238,7 +239,7 @@ In practice:
 
 - Riflemen and Conscripts will not shoot at tanks or buildings.
 - Tank guns deprioritise infantry.
-- **Multigunner IFVs and Sandskiffs deprioritise heavy tanks and structures.**
+- **Sabre IFVs and Sandskiffs deprioritise heavy tanks and structures.**
 
 Force-fire overrides it. So does an explicit attack order — the air veto is the only gate that
 survives an explicit click.
@@ -251,7 +252,10 @@ target under 40 % health ×1.25, the target you already had ×1.35, and a non-de
 ### Effective damage per second
 
 Cycle time is `(burst − 1) × burst delay + cooldown`; effective DPS is raw DPS times the matrix cell.
-These are single-unit, no-veterancy figures against a stationary target in range.
+These are single-unit, no-veterancy figures against a stationary target in range, and they are stated
+**before** the game's global x0.80 damage scalar — so every *time* on this page is a quarter longer
+than dividing hit points by one of these columns would suggest. See
+[Combat](/avihaymenahem/voltmarch/wiki/Combat).
 
 | Unit | Cost | HP / armour | Range | vs Infantry | vs Light | vs Medium | vs Heavy | vs Concrete |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -263,40 +267,41 @@ These are single-unit, no-veterancy figures against a stationary target in range
 | Sunlancer | 450 | 130 Inf | 26 | 13 | 23 | 22 | 23 | 22 |
 | Flak Trooper | 300 | 110 Inf | 20 | 26 | 32 | 21 | 11 | 11 |
 | Slagger | 380 | 115 Inf | 12 | 25 | 22 | 18 | 14 | **27** |
-| **Multigunner IFV** | 600 | 220 Light | 22 | **93** | **116** | **75** | 41 | 41 |
-| Sandskiff | 550 | 190 Light | 23 | 80 | 100 | 65 | 35 | 35 |
+| Sabre IFV | 600 | 220 Light | 22 | 52 | 65 | 43 | 23 | 23 |
+| Sandskiff | 550 | 190 Light | 23 | 55 | 68 | 44 | 24 | 24 |
 | Arcspitter | 420 | 170 Light | 16 | 51 | 30 | 27 | 28 | 19 |
-| Grizzly Tank | 700 | 340 Med | 24 | 13 | 31 | 37 | 37 | 20 |
-| Rhino Tank | 900 | 420 Heavy | 26 | 14 | 33 | 39 | 39 | 22 |
+| Warden Tank | 700 | 340 Med | 24 | 13 | 31 | 37 | 37 | 20 |
+| Anvil Tank | 900 | 420 Heavy | 26 | 14 | 33 | 39 | 39 | 21 |
 | Solarch | 800 | 330 Light | 26 | 13 | 32 | 38 | 38 | 21 |
 | Grinder | 600 | 270 Med | **18** | 59 | 35 | 31 | 33 | 22 |
-| Apocalypse | 1,750 | 800 Heavy | 28 | 16 | 40 | 47 | 47 | 26 |
-| Prism Tank | 1,200 | 260 Light | 30 | 39 | 34 | 34 | 32 | 28 |
-| Zenith Emitter | 1,500 | 240 Light | 33 | 36 | 31 | 31 | 29 | 26 |
+| Sledge | 1,750 | 800 Heavy | 28 | 16 | 40 | 47 | 47 | 26 |
+| Refractor Tank | 1,200 | 260 Light | 38 | 39 | 34 | 34 | 32 | 28 |
+| Zenith Emitter | 1,500 | 240 Light | 40 | 36 | 31 | 31 | 29 | 26 |
+| V4 Rocket Launcher | 1,400 | 270 Light | **48** | 26 | 23 | 19 | 14 | 29 |
 | Slaghurler | 1,150 | 230 Light | **42** | 26 | 23 | 19 | 14 | **29** |
 | Swarmhornet *(air)* | 900 | 180 Light | 17 | 47 | 28 | 25 | 26 | 18 |
-| MiG Fighter *(air)* | 1,000 | 190 Light | 21 | 76 | **95** | 62 | 33 | 33 |
-| Kestrel Gunship *(air)* | 1,100 | 210 Light | 22 | 24 | 41 | 38 | 41 | 38 |
-| Vindicator *(air)* | 1,200 | 240 Light | 23 | 26 | 46 | 43 | **46** | **43** |
+| Interceptor *(air)* | 1,000 | 190 Light | 21 | 76 | **95** | 62 | 33 | 33 |
+| Kestrel Gunship *(air)* | 1,100 | 210 Light | 22 | 23 | 41 | 38 | 41 | 38 |
+| Petrel Bomber *(air)* | 1,200 | 240 Light | 23 | 26 | 46 | 43 | **46** | **43** |
 
 Add to that: **Tesla weapons chain.** Each arc jumps up to 9 m from its last victim, retaining 60 %
 of the damage per link. A Grinder chains twice and a Scrap Picker once, so the table above understates
 every Reclamation unit against a blob and states it correctly against a single target.
 
-Add also: **splash.** The Slaghurler's mortar is 5.8 m, the Slagger's satchel 2.6 m, the Rhino's gun
+Add also: **splash.** The Slaghurler's mortar is 5.8 m, the Slagger's satchel 2.6 m, the Anvil's gun
 2.1 m, the Javelin's rocket 2.4 m. Massed infantry against splash is a donation.
 
 ### The duels that actually come up
 
 | Matchup | Result |
 | --- | --- |
-| Grizzly vs Rhino | **Rhino wins** 1v1 (8.7 s vs 11.4 s) and outranges by 2 m. But at equal credits three Grizzlies beat two-and-a-third Rhinos on both HP and DPS. |
-| IFV vs Grizzly | **IFV wins**, 4.5 s to 7.1 s, at 100 credits less and 1.8 m/s faster. |
-| IFV vs Rhino | **Rhino wins**, 6.6 s to 10.4 s. Autocannon at 0.35 against heavy armour is the whole answer. |
-| Solarch vs Grizzly | **Solarch wins** narrowly and outranges by 2 m. |
-| IFV vs Solarch | **Not close.** 2.9 s to 6.9 s. Autocannon at 1.00 against light armour deletes the entire Pact line. |
-| Grinder vs Grizzly | **Grizzly wins** 1v1 and gets six metres of free fire first. At equal credits it is a coin flip, and the Grinder chains. |
-| Javelins vs Rhinos | **Javelins win on credits by a wide margin** — four Javelins (2,000 cr) kill a Rhino in 4.1 s. The counter-play is to drive over them: a Rhino crushes any infantryman it lines up on, which is why a Javelin screen needs its own screen. |
+| Warden vs Anvil | **Anvil wins** 1v1 (10.9 s vs 14.3 s) and outranges by 2 m. But at equal credits three Wardens beat two-and-a-third Anvils on both HP and DPS. |
+| IFV vs Warden | **Warden wins**, 8.8 s to 10.0 s. The IFV is 100 credits cheaper, 1.8 m/s faster and sees two metres further, and it still loses the straight fight — autocannon falls to 0.65 against medium armour and the tank has 120 more hit points. Raid with it; do not trade with it. |
+| IFV vs Anvil | **Anvil wins**, 8.3 s to 22.9 s. Autocannon at 0.35 against heavy armour is the whole answer. |
+| Solarch vs Warden | **Solarch wins** narrowly and outranges by 2 m. |
+| IFV vs Solarch | **IFV wins**, 6.3 s to 8.6 s. Autocannon at 1.00 against light armour is why a raider beats a main battle tank here and loses to the Allied one. |
+| Grinder vs Warden | **Warden wins** 1v1 and gets six metres of free fire first. At equal credits it is a coin flip, and the Grinder chains. |
+| Javelins vs Anvils | **Javelins win on credits by a wide margin** — four Javelins (2,000 cr) kill an Anvil in 5.1 s. The counter-play is to drive over them: an Anvil crushes any infantryman it lines up on, which is why a Javelin screen needs its own screen. |
 
 ### The three holes worth exploiting
 
@@ -307,10 +312,14 @@ Add also: **splash.** The Slaghurler's mortar is 5.8 m, the Slagger's satchel 2.
 2. **The Reclamation cannot take a base apart.** Tesla is 0.60 against concrete and every arc is
    14–20 m ranged. Its only real answers to a structure are the Slaghurler and the Slagger. Kill
    those two and a Reclamation army can stand in your base achieving very little.
-3. **Half the good weapons need power.** The Tesla Coil, Prism Tower, Helios Spire, Zenith Emitter and
-   both Pact beams all stop firing in a brownout. Kill power plants — Solar Arrays have 420 hp — and
-   a defensive belt goes dark without a single shot at the towers themselves. The exceptions are the
-   Reclamation's Spitpost (draws no power) and Arc Pylon (draws 90 and fires regardless).
+3. **Almost every emplacement in the game stops on a dead grid.** Seven of the ten armed structures
+   draw power, and a building that draws power and is not getting any cannot shoot, whatever gun it
+   holds. Kill power plants — Solar Arrays have 420 hp — and a defensive belt goes dark without a
+   single shot at the towers themselves. The three exceptions all draw *nothing*: the Allied Pillbox,
+   the Soviet Sentry Gun and the Reclamation Spitpost. The Pact has no such gun. Electric weapons go
+   further and refuse on any deficit at all — the Tesla Coil, the Refractor Tower, the Helios Spire and
+   the Glaive Post — so a shallow shortfall disarms the Pact belt before the shed order reaches it.
+   The Zenith Emitter is the one beam that never cares: it is a vehicle, and a hull has no grid.
 
 ### Aircraft
 
@@ -318,24 +327,27 @@ Add also: **splash.** The Slaghurler's mortar is 5.8 m, the Slagger's satchel 2.
 [Campaign](/avihaymenahem/voltmarch/wiki/Campaign)). Every aircraft is Light armour — the air/ground split is a targeting rule, not
 a seventh armour class. Aircraft ignore terrain, water, cliffs, buildings and each other entirely,
 cruise at 22 m, never land, never rearm and travel in a straight line to wherever you send them.
+Newly produced aircraft start in **Defensive** stance, so a short retreat holds instead of being
+reclaimed by Aggressive auto-chase; an explicit attack order still closes to firing range.
 
 | Aircraft | Army | Cost | HP | Speed | Warhead | What it is for |
 | --- | --- | --- | --- | --- | --- | --- |
 | Swarmhornet | Reclamation | 900 | 180 | 11.0 | Tesla, chains ×2 | Deleting infantry from above |
-| **MiG Fighter** | Soviets | 1,000 | 190 | **13.5** | Autocannon | **Air superiority.** 1.00 against Light, and every aircraft is Light |
+| **Interceptor** | Soviets | 1,000 | 190 | **13.5** | Autocannon | **Air superiority.** 1.00 against Light, and every aircraft is Light |
 | Kestrel Gunship | Meridian | 1,100 | 210 | 12.0 | Rocket | The generalist raider |
-| **Vindicator** | Allies | 1,200 | 240 | 11.5 | Rocket | **Opening a base.** 0.90 against Concrete, 0.95 against Heavy |
+| **Petrel Bomber** | Allies | 1,200 | 240 | 11.5 | Rocket | **Opening a base.** 0.90 against Concrete, 0.95 against Heavy |
 
 Every one is gated on the **vehicle factory plus a radar** — one tier below the tech building, the
 same shape for all four armies — and on the *unit.air* unlock, which is one mission for everybody.
 
-The two Allied and Soviet rows are deliberately different questions. A MiG at 95 DPS against Light beats any other
-aircraft in the game and does 33 against a Rhino or a wall — it is an interceptor and nothing else. A
-Vindicator does 43 to a structure and 46 to heavy armour and will lose a dogfight to the MiG. Buy the
-one that answers what you scouted.
+The two Allied and Soviet rows are deliberately different questions. An Interceptor at 95 DPS against
+Light beats any other aircraft in the game, but its autocannon does not acquire ground targets — it
+is air superiority and nothing else. A Petrel Bomber does 43 to a structure and 46 to heavy armour
+and will lose a dogfight to the Interceptor. Buy the one that answers what you scouted.
 
 **Range is measured on the ground plane**, so cruising altitude costs an aircraft nothing and costs
-the gun shooting at it nothing either.
+the gun shooting at it nothing either. Direct fire crossing between ground and air follows the real
+vertical bearing, so parking directly overhead is not an invisible safe zone.
 
 **A weapon can only shoot up if its row says so.** Tank cannons, artillery, flamethrowers, torpedoes,
 naval deck guns, siege beams and the emplaced MG in a pillbox cannot. What can:
@@ -345,11 +357,11 @@ naval deck guns, siege beams and the emplaced MG in a pillbox cannot. What can:
 | Rifles / carbines (G.I., Conscript, Wayfarer) | 17–20 | Free, and weak — but every army has them from minute one |
 | Scrap Picker, Arcspitter | 14 / 16 | The Reclamation's ground answers, both very short |
 | Flak Trooper | 20 | 300 cr, 32 DPS against Light |
-| Multigunner IFV, Sandskiff | 22 / 23 | Autocannon at 0.95 against an aircraft's Light armour |
+| Sabre IFV, Sandskiff | 22 / 23 | Autocannon at 1.00 against an aircraft's Light armour |
 | Javelin, Sunlancer | 24 / 26 | 0.95 rocket multiplier, and they hit tanks too |
-| **Multigunner AA** | 26 | The only dedicated AA structure in the game — **Allied only** |
-| Arc Pylon | 28 | Chains three ways, and fires through a blackout |
-| Tesla Coil, Helios Spire, Prism Tower | 30–34 | All double as AA, all stop in a brownout |
+| **AA Battery** | 26 | The only dedicated AA structure in the game — **Allied only**. Draws 30, so it stops with the grid |
+| Arc Pylon | 28 | Chains three ways. Draws 90 — the heaviest load in the game, and the first thing off in a brownout |
+| Tesla Coil, Helios Spire, Refractor Tower | 30–34 | All double as AA, all stop in a brownout |
 | Every aircraft | 17–23 | Air answers air — which is why owning the only gunship is not a win condition |
 
 The asymmetry that matters: **the Pact and the Reclamation have no dedicated AA emplacement at all.**
@@ -357,7 +369,7 @@ Their static answer is the Helios Spire and the Arc Pylon, which are tier-3 defe
 answer is the Sunlancer and the Arcspitter, which are units and have to be somewhere. If you are
 flying against either of them, go around the towers.
 
-Against the Allies and the Soviets, assume a Multigunner AA or a Tesla Coil is covering anything
+Against the Allies and the Soviets, assume an AA Battery or a Tesla Coil is covering anything
 worth bombing.
 
 ---
@@ -367,22 +379,26 @@ worth bombing.
 The honest general rule is a **2:1 line-to-answer ratio**, with the answer chosen from what you
 scouted. Concretely:
 
-**[Allied Forces](/avihaymenahem/voltmarch/wiki/Faction-Allies).** Grizzlies are the line. The Multigunner IFV is, on the numbers, the better tank
-against everything except heavy armour — cheaper, faster, longer-sighted and nearly twice the damage.
-Mix them roughly evenly and use Grizzlies as the anti-Rhino element. Javelins behind the armour, not
-in front: they have 24 m of range against a Rhino's 26 and have to walk into the gun. Prism Tanks
+**[Allied Forces](/avihaymenahem/voltmarch/wiki/Faction-Allies).** Wardens are the line, and the Sabre IFV is not a cheap substitute for
+one: it loses the 1v1 both ways round, to a Warden and to an Anvil. What it is, is the best raider in
+the army — 1.00 against Light armour, faster than anything else with a turret, and two metres more
+sight than the tank. Point it at aircraft, at other raiders and at harvesters, and keep the Wardens
+for armour. Javelins behind the armour, not in front: they have 24 m of range against an Anvil's 26
+and have to walk into the gun. Refractor Tanks
 must stop to fire and die to anything that reaches them — keep them behind the line at 30 m, and
-remember the Prism Tank is the one Allied hull that does **not** crush infantry. The Vindicator is
-your base-opener; the Hover Transport is how a squad of Javelins gets across a map without walking.
+remember the Refractor Tank is the one Allied hull that does **not** crush infantry. The Petrel Bomber is
+your base-opener. On a map with a sea, the Heavy Transport is how four Wardens arrive on somebody
+else's beach at the same moment — eight slots at two per vehicle — and the Hydrofoil is 450 credits
+for 44 m of sight, which is every metre the Radar Dome you paid a thousand for can see.
 
-**[Soviet Union](/avihaymenahem/voltmarch/wiki/Faction-Soviets).** Rhinos win fights and lose exchange rates. Conscripts are the best anti-infantry
-value in the game at 0.50 DPS per credit — screen with them and let the Rhinos shoot armour.
+**[Soviet Union](/avihaymenahem/voltmarch/wiki/Faction-Soviets).** Anvils win fights and lose exchange rates. Conscripts are the best anti-infantry
+value in the game at 0.50 DPS per credit — screen with them and let the Anvils shoot armour.
 Flak Troopers are the light-armour answer, not the heavy one: 1.00 against light and 0.35 against
-heavy. The Soviet answer to heavy armour is heavier armour. The Apocalypse is poor per credit (0.027
+heavy. The Soviet answer to heavy armour is heavier armour. The Sledge is poor per credit (0.027
 DPS per credit against medium) and good where concentration matters — 800 HP, 28 m, uncrushable, and
-a crush level of 6, which is the highest in the game. The MiG is the answer to anybody else's air and
-nothing else: 33 DPS against a Rhino is not a tank. Soviet armour is also the best crushing armour in
-the game — a Rhino column driving through a Conscript screen is a real Soviet play.
+a crush level of 6, which is the highest in the game. The Interceptor is the answer to anybody else's air and
+nothing else: 33 DPS against an Anvil is not a tank. Soviet armour is also the best crushing armour in
+the game — an Anvil column driving through a Conscript screen is a real Soviet play.
 
 **[Meridian Pact](/avihaymenahem/voltmarch/wiki/Faction-Meridian-Pact).** A Pact line wins a standoff and loses a brawl: every Pact gun outranges its
 opposite number by 1–3 m and under-damages it. Fight at maximum range, retreat rather than trade, and
@@ -391,9 +407,12 @@ so slope costs you nothing and you can take routes tracked armies will not. Neve
 conscript wave reach the line.
 
 The Pact pays for hovering twice: nothing it fields can crush, so it never wins a ram and never
-clears an infantry screen by driving through it. Its transport is the Sandskiff — two seats on a
-550-credit armed raider, which is a different tool from a 900-credit troop ship: use it to put two
-Sunlancers somewhere nobody expects them, not to move an army.
+clears an infantry screen by driving through it. The Sandskiff holds two slots on a 550-credit armed
+raider and is the only hull in the game with a hold that still crosses a beach — use it to put two
+Sunlancers somewhere nobody expects them, not to move an army. Moving an army is what the Argosy is
+for: eight slots, 1250 credits, and a Slipway on a coast. Pact VEHICLES do not need it — they hover
+across on their own — but every Pact infantryman walks, and the Sunlancers you want on the far shore
+are exactly the units that cannot get there without a hull.
 
 **[The Reclamation](/avihaymenahem/voltmarch/wiki/Faction-Reclamation).** Nothing you field has a turret, so every hull must point its chassis at what it
 wants to kill, inside a range band where everyone else is already shooting. The compensation is a full
@@ -402,12 +421,15 @@ Pickers and Grinders in numbers, arcs chaining through the enemy line, Slaghurle
 for anything made of concrete. Never fight at 24 m — close or leave.
 
 Two hulls crush — the Grinder and the Scrapjaw, both at level 5 — which is the army's cheapest answer
-to a mass of infantry after its arcs. The Slag Scow carries four, so a Reclamation landing is four
-Slaggers arriving at a wall that nothing else in the army can hurt.
+to a mass of infantry after its arcs. The Slag Scow holds four slots and keeps its bow gun, so a
+Reclamation landing is four Slaggers arriving at a wall nothing else in the army can hurt, under
+covering fire from the barge that brought them. The Slag Hauler is the cheapest eight-slot hull in
+the game at 1100 and the only carrier anywhere behind Heavy armour — which matters, because the
+Reclamation has **no escort hull** to screen a crossing with.
 
-**Numbers that scale.** Veterancy is worth more than it looks. Three kills gives rank 1 (×1.15
-damage, ×1.10 HP, ×0.9 cooldown); six gives rank 2 (×1.35 damage, ×1.25 HP, ×0.8 cooldown). An elite
-unit does **1.69×** the damage of a rookie and takes 25 % more to kill. Keeping a damaged veteran
+**Numbers that scale.** Veterancy is worth more than it looks. Three kills gives rank 1 (×1.12
+damage, ×1.12 HP, ×0.95 cooldown); six gives rank 2 (×1.22 damage, ×1.28 HP, ×0.90 cooldown). An elite
+unit does **1.36×** the damage of a rookie and takes 28 % more to kill. Keeping a damaged veteran
 alive — see the Repair Depot below — is worth more than replacing it.
 
 ---
@@ -423,9 +445,9 @@ alive — see the Repair Depot below — is worth more than replacing it.
 | Flame Tower | Soviets | 600 | 550 | 18 | −20 | no |
 | Glaive Post | Meridian | 450 | 480 | 24 | −10 | no |
 | Spitpost | Reclamation | 420 | 520 | 20 | **0** | no |
-| Multigunner AA | Allies | 800 | 550 | 26 | −30 | **yes** |
+| AA Battery | Allies | 800 | 550 | 26 | −30 | **yes** |
 | Tesla Coil | Soviets | 1,500 | 700 | 30 | −75 | yes |
-| Prism Tower | Allies | 1,500 | 600 | **34** | −50 | yes |
+| Refractor Tower | Allies | 1,500 | 600 | **34** | −50 | yes |
 | Helios Spire | Meridian | 1,500 | 600 | 33 | −55 | yes |
 | Arc Pylon | Reclamation | 1,450 | 560 | 28 | **−90** | yes |
 | Concrete Wall | all | 100 | 300 | — | 0 | — |
@@ -449,25 +471,28 @@ answered from.
 **The corollary is unkind.** After defences, the AI goes for **refineries and harvesters**. Your
 economy is the second thing it wants, not the last.
 
-**Repair.** The repair wrench mends structures at 30 HP/s for 0.25 credits per HP. The **Repair
+**Repair.** The repair wrench mends structures at 30 HP/s for 0.25 credits per HP, in paid
+half-second pulses, but only after the target has gone **3 seconds without taking a hit**. The **Repair
 Depot** (800 cr, prereq: vehicle factory) mends *vehicles* with no order at all — park inside 10 m and
-it services you at 10 % of max HP per second, up to eight at once, at the same 0.25 per HP. A Grizzly
+it services you at 10 % of max HP per second, up to eight at once, at the same 0.25 per HP. A Warden
 at 1 HP costs about 85 credits to repair against 700 to replace, and takes ten seconds. It is the
 cheapest structure in the game per credit saved, and most players never build one.
 
-**Two of the four stances actually differ.** *Hold Fire* tracks a target and never pulls the
-trigger; *Hold Ground* fires freely and never repositions for a target. *Aggressive* and *Defensive*
-behave identically in this build — nothing chases a target of opportunity. So: put your defensive
-line on **Hold Ground** so it does not walk off a wall to close on a raider, and put engineers,
-harvester escorts and loaded transports on **Hold Fire** so they do not start fights they are not
-there for.
+**All four stances differ, and Aggressive is the one that moves.** Setting a stance stamps a post
+where the selection stands. *Aggressive* leaves that post to chase a target of opportunity, out to
+its firing standoff plus eighteen metres measured from the post, then walks back. *Defensive* never
+leaves, but does walk home if something displaces it. *Hold Fire* moves like Defensive and never
+pulls the trigger. *Hold Ground* fires freely and never repositions for any reason. So: put your
+defensive line on **Hold Ground** so it does not walk off a wall to close on a raider — on
+Aggressive it genuinely will — and put engineers, harvester escorts and loaded carriers on
+**Hold Fire** so they do not start fights they are not there for.
 
 **Relocating beats rebuilding.** Moving a structure costs 35 % of its build cost (minimum 50) plus
 four seconds in transit and two to rise. Selling and rebuilding costs 50 % *and* the full build time
 *and* a queue slot. A badly sited War Factory costs 700 to fix, not 1,000 plus 24 seconds. A
 superweapon part-way through a charge cannot be relocated at all; a fully charged one can.
 
-**Defend against crushing.** Six hulls flatten infantry — Grizzly, Rhino, Apocalypse, Ore Harvester,
+**Defend against crushing.** Six hulls flatten infantry — Warden, Anvil, Sledge, Ore Harvester,
 Grinder, Scrapjaw. A Javelin or Sunlancer screen standing in the open in front of an armour column is
 free kills for the column, and the counter is geometry rather than more infantry: put them behind a
 wall run, on rough ground, inside a garrison, or 4 m off the lane the tanks are pathing down. The
@@ -510,13 +535,22 @@ before anything else does. Once superweapons are on the map this gets sharper st
 **Drive over the screen.** A tank column that lines up on an enemy infantry line kills it for free —
 no ammunition, no cooldown, no exposure. It has to actually line up: right-click the ground *behind*
 the target, not on him, because the pathfinder aims at your click. The kill radius is about 2.2 m for
-a Grizzly.
+a Warden.
 
-**Land a squad where the wall is not.** All three transports are Hover, so they cross anything. The
-Hover Transport carries five, the Slag Scow four, the Sandskiff two. The two things worth putting in
-one are engineers (a hamlet, or an enemy structure your tanks already softened past 50 %) and the
-anti-structure infantry the Reclamation and the Allies otherwise cannot get into a base — a Slagger
-does 27 DPS to concrete for 380 credits, the best rate in the game, and cannot walk there alive.
+**Land a squad where the wall is not.** Every army has a four-slot landing ship and an eight-slot
+carrier, and **a slot is not a seat** — infantry cost one, a vehicle costs two — so eight slots is
+four tanks or eight riflemen or any mix. Every one of those hulls is water-only and unloads onto the
+sand from open water; only the Sandskiff crosses a beach, and it holds two.
+
+The things worth putting aboard are engineers (a hamlet, or an enemy structure your tanks already
+softened past 50 %), the anti-structure infantry the Reclamation and the Allies otherwise cannot get
+into a base — a Slagger does 27 DPS to concrete for 380 credits, the best rate in the game, and
+cannot walk there alive — and, now that vehicles ride, the siege hull that was never going to reach
+the far shore under its own power.
+
+**The carrier comes to the shore when you load it.** Select the squad, right-click the hull lying
+offshore, and it moves in to collect them. You do not have to drive it onto the beach first, and
+before this you could not: the squad walked to the sand and stood there.
 
 ---
 
@@ -537,9 +571,9 @@ does 27 DPS to concrete for 380 credits, the best rate in the game, and cannot w
   wheeled hull, which means armies funnel down them without being told to. On Industrial Grid that is
   most of the map, and it is the single best place to be waiting.
 - **The two civilian hamlets are the only neutral ground worth fighting for.** They sit on the
-  perpendicular bisector of the lane between the two openings, 62 m either side of the midpoint —
-  about 115 m from each start, equidistant by construction. Each is an Oil Derrick flanked by two
-  garrisonable blocks.
+  perpendicular bisector of the lane between the two openings, mirrored **54–69 m** either side of
+  the midpoint with a small seed-driven lane shift and spread. Each is an Oil Derrick flanked by two
+  garrisonable blocks and a prop-free forward build pad.
 - **A derrick is 15 credits a second, forever, for as long as you hold it.** Over ten minutes that is
   9,000 credits — roughly a free harvester with no War Factory, no 1,400-credit hull and no escort.
   One 500-credit engineer takes one outright at any health.
@@ -548,20 +582,23 @@ does 27 DPS to concrete for 380 credits, the best rate in the game, and cannot w
   refinery are up, with three or four bodies garrisoning the block beside it — a garrisoned building
   fires with the sum of its occupants' weapons at +6 m range, and an occupied structure cannot be
   captured out from under you.
-- **Build a Naval Yard on two maps and nowhere else.** Contested Strait and Coral Shore each carry a
-  quarter of the map in open sea — 24.3 % and 26.4 % of cells, one connected body of roughly 63,000
-  and 69,000 m². On those two the naval branch is a real option and a fleet can cross the map. On
-  the other four, water covers 0.0–0.16 % in puddles smaller than a war factory and the whole branch
-  is dead weight. Nothing stops you founding a yard on a landlocked map; it will simply produce hulls
-  with nowhere to go. Note that transports are useful everywhere regardless: all three carriers are
-  Hover and work perfectly well on land, where they are a way to move five men fast rather than a way
-  to cross a sea.
+- **Build a dock on three maps, and you cannot build one anywhere else.** Contested Strait and Coral
+  Shore each carry a quarter of the map in open sea — 24.3 % and 26.4 % of cells, one connected body
+  of roughly 63,000 and 69,000 m² — and [Sunder Atoll](/avihaymenahem/voltmarch/wiki/Sunder-Atoll) is
+  53.8 % water with no land route at all. On the other seven, water covers 0.00–0.23 % in puddles
+  smaller than a war factory, and the whole branch is not offered: the sidebar leaves the docks and
+  every hull behind them out. Even on a wet map the yard must go on the coast — an inland site is
+  refused.
+- **The swimmers are the exception and they are cheap.** Frogman 350, Naval Infantry 320, Tidewalker
+  380, Dredger 300 — built at the barracks, on any map, and they cross open water under their own
+  power. They are slower and dearer than the rifleman standing next to them, so they are a raiding
+  tool and the answer to losing your last carrier, not a main line.
 
 ---
 
 ## 10. The end game
 
-Once your tech building is up — Battle Lab, Reliquary or Crucible — two things change.
+Once your tech building is up — Proving Ground, Reliquary or Crucible — two things change.
 
 **Superweapons.** One or two per army, 2,000–2,500 credits, and the real price is **−150 power**, the
 heaviest single draw in the game. Charge times run 5:00 to 7:00 and the countdown only advances while
@@ -574,11 +611,11 @@ it, so a rebuild resumes where you stopped.
 | Solar Lance | Meridian | 7:00 | 24 m | The same, slightly tighter |
 | Lightning Storm | Allies | 6:40 | 16 m | 9 s of Tesla bolts, ~190 each. Devastating on infantry (1.60), poor on a base (0.60) |
 | Arc Storm | Reclamation | 6:40 | 17 m | The same |
-| Iron Curtain | Soviets | 5:00 | 13 m | **20 seconds of true invulnerability** for everything friendly in the radius |
-| Chronosphere | Allies | 5:00 | 11 m | Nine units from anywhere to anywhere, two clicks |
+| Ironclad Field | Soviets | 5:00 | 13 m | **20 seconds of true invulnerability** for everything friendly in the radius |
+| Displacement Ring | Allies | 5:00 | 11 m | Nine units from anywhere to anywhere, two clicks |
 
-The two that decide games are not the damage ones. **Iron Curtain plus an Apocalypse column walks
-through a defensive belt that would otherwise stop it**, and a **Chronosphere puts nine units inside
+The two that decide games are not the damage ones. **Ironclad Field plus a Sledge column walks
+through a defensive belt that would otherwise stop it**, and a **Displacement Ring puts nine units inside
 a base with no approach at all**. Plan the push around the timer rather than firing it when it
 happens to be ready.
 
@@ -593,12 +630,12 @@ the powers are 800 to 2,500 each. Nine thousand credits buys all five, which is 
 bank — so the honest question mid-game is whether that money is better spent on hardware.
 
 Two things make it a decision rather than a shopping list. The **−80** is the third-heaviest draw in
-the game, so a Post on top of a Battle Lab wants generation paid for first. And the tab is published
+the game, so a Post on top of a Proving Ground wants generation paid for first. And the tab is published
 only while the Post is standing and POWERED, so it is a structure worth raiding and a grid worth
 protecting (see [Campaign](/avihaymenahem/voltmarch/wiki/Campaign#commander-powers)).
 
 **Commander abilities** are the ones you can actually press, and they are free with your faction's
-1,500-credit hero. Iron Will (5 s of invulnerability, 60 s cooldown) is a small Iron Curtain you can
+1,500-credit hero. Iron Will (5 s of invulnerability, 60 s cooldown) is a small Ironclad Field you can
 have in the first five minutes, and Chrono Rally pulls six units to the Field Marshal — which is a
 retreat button, an ambush button, and the cheapest teleport in the game.
 
@@ -644,11 +681,17 @@ Behaviours worth knowing:
   repeatedly makes the next push bigger.**
 - With no Construction Yard it goes all-in with everything, immediately.
 - It **mirrors your unlocks**. Anything you have earned, it can build.
+- From Normal upward, if it can currently see a legal capturable structure and has four escorts
+  available without leaving its base under pressure, it may buy one engineer, escort it with
+  Attack-Move, and attempt the capture. Hidden and campaign-vetoed targets are ignored.
 - **It builds superweapons, and it earns its commander powers the same way you do.** From Normal
   upward it will raise a Command Post and buy the powers its difficulty allows — Normal gets Ore
   Boost and Emergency Repair, Hard adds the Airstrike and the Orbital Scan, Brutal gets all five —
   and then call them off live measurements. Easy builds no Post and buys nothing.
-- **It does not use transports and it does not garrison.** Its infantry walk.
+- **It runs amphibious operations.** On a map where the sea is the only road it surveys the water,
+  puts a dock on a shore it can walk to, holds a lane with warships and then boards, crosses and
+  lands a squad — the same Enter, Move and Unload orders you would issue. It still does not garrison
+  a building.
 
 ---
 
@@ -661,7 +704,7 @@ Behaviours worth knowing:
 3. **Massing riflemen against armour.** 0.10 against heavy armour, and they will not even aim at it
    while anything else is in view. Build the anti-armour infantryman: Javelin, Sunlancer, or just
    more tanks.
-4. **Massing infantry against splash.** A Rhino's gun has 2.1 m of splash, a Slaghurler's 5.8, and
+4. **Massing infantry against splash.** An Anvil's gun has 2.1 m of splash, a Slaghurler's 5.8, and
    Tesla arcs chain 9 m from every victim.
 5. **Skipping the second refinery.** 2,000 credits for 2,000 storage and a free 1,400-credit
    harvester.
@@ -682,24 +725,27 @@ Behaviours worth knowing:
 
 Be aware of these before you build a plan around one:
 
-- **Naval is map-dependent, not unusable.** Contested Strait and Coral Shore carve a real sea (24.3 %
-  and 26.4 % of cells, one connected body each); the other four shipped maps carry 0.0–0.16 % in
-  puddles. Pick a coastal map or leave the branch alone. Transports are the exception and are worth
-  building anywhere, because they are Hover and work on land.
-- **Commander *powers* have no button.** All five are implemented, tested, and reachable only from
-  the browser console. The four hero *abilities* are on the HUD and work — build your commander.
-- **The Prism Tank does not crush**, despite carrying a crush level of 2. It is missing the flag the
+- **Naval is map-dependent.** Contested Strait, Coral Shore and Sunder Atoll carve a real sea; the
+  other seven carry 0.00–0.23 % in puddles and are not offered the branch at all. Pick a wet map or
+  plan without it — and note that a carrier no longer works on land, so there is no such thing as
+  using one as a fast land ferry. The four swimmer infantry are the exception: barracks-built, on
+  every map.
+- **The Refractor Tank does not crush**, despite carrying a crush level of 2. It is missing the flag the
   crush resolver actually reads. Every other Allied and Soviet tank crushes; this one does not.
-- **Vehicles cannot ram vehicles.** Fifteen hulls carry a crushable-by number and nothing reads it.
+- **Vehicles cannot ram vehicles.** Eleven hulls carry a crushable-by number and nothing reads it.
   Only infantry are crushable.
-- **Aggressive and Defensive stance are the same thing.** Nothing chases a target of opportunity in
-  this build. Hold Fire and Hold Ground are the two that do something.
+- **Aggressive really does chase, and it is worst on aircraft.** The envelope is the unit's firing
+  standoff plus eighteen metres from its post, so the four airframes re-engage from thirty-two to
+  thirty-six metres out. Aircraft now leave the factory on Defensive; if you deliberately switch one
+  to Aggressive, use Defensive again before relying on a short retreat.
 - **Roads are not a speed bonus.** They change routing, not velocity.
 - **There is no high-ground advantage.** Terrain blocks direct fire; it does not buff it.
 - **Objective credits are never paid.** See [Campaign](/avihaymenahem/voltmarch/wiki/Campaign).
-- **Cosmetic rewards render nothing.** Fourteen insignia and decals exist as text on a screen.
-- **Passengers do not shoot.** A loaded transport fires with its own gun and nothing else. A
-  *garrison* volleys with everyone inside; a transport is a delivery.
+- **Cosmetic rewards are profile honours, not unit paint.** All seventeen insignia and decals render
+  in the [Service Record](/avihaymenahem/voltmarch/wiki/Service-Record), with their paying mission
+  and live progress. They are not projected onto vehicles or buildings.
+- **Passengers do not shoot.** A loaded carrier fires with its own gun and nothing else. A
+  *garrison* volleys with everyone inside; a carrier is a delivery.
 
 ---
 

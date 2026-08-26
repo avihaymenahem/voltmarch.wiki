@@ -2,7 +2,7 @@
 
 Every control in the game, by category. The **Binding** column says how you reach it:
 
-- **Rebindable** — you can change it, on the Controls tab of Options
+- **Rebindable** — you can change it, on the Controls tab of Settings
 - **Fixed** — the engine reads this key directly and it cannot be changed
 - **Gesture** — mouse, trackpad or an on-screen control; no key involved
 
@@ -22,8 +22,11 @@ than printing the defaults.
 | `→` | Pan right | Rebindable |
 | `Q` | Rotate left | Rebindable |
 | `E` | Rotate right | Rebindable |
+| `=` | Zoom in | Rebindable |
+| `-` | Zoom out | Rebindable |
 | `H` | Centre on base | Rebindable |
-| Two-finger swipe | Trackpad pan | Gesture |
+| Two-finger swipe | Zoom, on a trackpad | Gesture |
+| `Shift` + two-finger swipe | Trackpad pan | Gesture |
 | Pinch · `Ctrl`+wheel · `Alt`+wheel | Zoom | Gesture |
 | Mouse wheel | Zoom toward the cursor | Gesture |
 | `Shift` + wheel | Pan sideways | Gesture |
@@ -37,6 +40,15 @@ Notes that matter:
 - **The arrow keys always pan**, whatever the four pan rows are bound to. Clearing them cannot
   leave you without a camera. `W A S D` also pan as the camera rig's own fallback, which is why
   none of those four letters is available as an order key.
+- **`=` and `-` zoom, and they are the only zoom that needs no pointing device.** Hold them; they
+  are polled while down, like the pan keys. If a scroll gesture is behaving strangely on your
+  machine, these still work.
+- **On a trackpad, two fingers zoom.** That is the default. Hold `Shift` to pan with two fingers
+  instead, or swipe mostly sideways, which pans without any modifier. If you would rather have the
+  macOS convention — two fingers pan, only a pinch zooms — set **Trackpad Scroll** to **Pan** on the
+  Controls tab. Pinch, `Ctrl` + scroll and `Alt` + scroll zoom under either setting.
+- **`Shift` + wheel pans instead of zooming.** On a mouse that means sideways, which is the only
+  horizontal pan a wheel with no tilt can reach.
 - **Pan speed scales with zoom.** The further out you are, the faster a keypress moves you.
 - **Right-drag is both a camera drag and an order.** The button becomes a drag only once it has
   travelled a few pixels; a right-click that never moves is still an order.
@@ -90,6 +102,7 @@ Notes that matter:
 | `Shift` + `F` | Commander ability | Rebindable |
 | `Z` | Cycle stance | Rebindable |
 | Click a stance icon | Set that stance directly | Gesture |
+| Click a formation diagram | Arrange the selected group as Line, Rectangle, V, or Triangle | Gesture |
 | Right-click | Cancel an armed order | Gesture |
 
 What each of the letters actually does:
@@ -102,9 +115,10 @@ What each of the letters actually does:
   under artillery.
 - **D — Deploy.** Unpacks a construction vehicle into its Construction Yard **where it stands**.
   It is not a move order — drive it into place first. A structure that folds back into a vehicle
-  takes the same key, and so does a transport with a squad aboard: the men get out around the
-  hull. Double-clicking a construction vehicle does the same thing, and so does right-clicking it
-  while it is selected.
+  takes the same key; so does a loaded hull, which puts its cargo down around itself; and so does
+  an occupied structure, which turns its garrison out the same way. All three act on the whole
+  selection, so one press empties every loaded hull you have. Double-clicking a construction
+  vehicle does the same thing, and so does right-clicking it while it is selected.
 - **F — Force fire.** Arms the cursor to fire on the next click, whatever is there — ground,
   wreckage or your own hardware. It works into unexplored shroud, which nothing else does.
 - **Y — Set rally point.** Arms the cursor to move the rally flag of every selected factory.
@@ -159,12 +173,16 @@ and it is why A, F and Y are safe to press speculatively.
 | --- | --- | --- |
 | `Esc` | Pause menu | Rebindable |
 | `F3` | Performance overlay | Fixed |
-| `\` | Cycle game speed | Rebindable, **reserved** |
+| `\` | Cycle game speed | Rebindable |
 | `F12` | Save screenshot | Rebindable, **reserved** |
 | Pause → Controls | The full command reference | Gesture |
 
-The two rows marked *reserved* are honest about themselves: the binding is stored and you can
-change it, but nothing in the engine reads it yet. They do nothing.
+Game-speed cycling is live in skirmish and campaign: each press walks **0.5× → 1× → 1.5× → 2× →
+2.5× → 0.5×** and reports the new speed. Multiplayer is fixed at 1× and refuses the command rather
+than letting two simulations choose different clocks.
+
+The screenshot row remains *reserved*: the binding is stored and can be changed, but the engine
+does not read it yet.
 
 `F3` is read straight off the key code by the debug layer, so it cannot be rebound.
 
@@ -172,7 +190,7 @@ change it, but nothing in the engine reads it yet. They do nothing.
 
 ## Rebinding
 
-**Options → Controls**, or **Pause → Controls** during a match.
+**Settings → Controls**, or **Pause → Controls** during a match.
 
 Select a command, then press the key or chord. **Backspace** clears a binding; **Escape** cancels
 the capture. **Restore Defaults** puts the whole scheme back.
@@ -196,9 +214,10 @@ Above the key list on the same tab:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Pointing device | Auto | Reads the shape of your scroll events. Force one if a two-finger swipe zooms instead of panning, or a wheel notch pans instead of zooming |
+| Pointing device | Auto | Reads the shape of your scroll events. Both kinds zoom on a plain scroll, so this only changes how far one goes |
+| Trackpad scroll | Zoom | What two fingers do on their own. Pan is the macOS maps convention; pinch, `Ctrl` + scroll and `Alt` + scroll zoom either way |
 | Pan sensitivity | 100% | Trackpad swipe and drag pan. 100% means the ground tracks your fingers exactly |
-| Zoom sensitivity | 100% | Wheel notches and pinch |
+| Zoom sensitivity | 100% | Wheel notches, two-finger scroll and pinch |
 | Zoom to cursor | 75% | How strongly a zoom pulls the point under the cursor toward the centre |
 | Keyboard pan speed | 42 m/s | Arrow keys and WASD at the default zoom; scales as you pull back |
 | Pan momentum | On | The camera carries a little inertia and settles instead of stopping dead |
@@ -207,29 +226,49 @@ Above the key list on the same tab:
 | Invert zoom | Off | For anyone whose scroll direction is already reversed by the OS |
 | Edge scrolling | Off | See the note under Camera |
 
-### Elsewhere in Options
+### Elsewhere in Settings
 
-The **Gameplay** tab carries Tooltips, Floating Damage Numbers, EVA Subtitles and a Screen Shake
-slider. Camera and navigation are deliberately *not* there — they are on Controls, which is where
-you would go looking for "why does my trackpad zoom instead of pan".
+The **Gameplay** tab begins with Accessibility: text scaling from 90–150% (115% by default), a
+high-contrast presentation and reduced interface motion. The same tab carries Tooltips, Floating
+Damage Numbers, Voice Subtitles and a Screen Shake slider. Voice Subtitles covers both EVA and
+unit responses. Camera and navigation are deliberately
+*not* there — they are on Controls, which is where you would go looking for "why does my trackpad
+pan instead of zoom".
+
+The **Updates** tab reports the running version, edition and release status. Installed desktop
+builds can check, download, and restart into an update there; portable builds open the matching
+manual download. The tab also links to the latest release and the full GitHub release archive.
+The complete map of every tab is in
+[Settings and Accessibility](/avihaymenahem/voltmarch/wiki/Settings-and-Accessibility).
 
 ---
+
+## Multiplayer communication
+
+- **Enter** opens in-match text chat. Enter sends the one-line message and Escape cancels it.
+- **Right-click the tactical map** with units selected to issue the same contextual ground or
+  target order as a right-click on the battlefield. Shift queues it; Ctrl force-fires and Alt
+  force-moves when those modifiers make sense.
+- In mixed co-op, a tactical-map right-click that produces no valid unit order becomes a position
+  ping for the human ally. A duel has no ally receiver. Automatic under-attack rings remain too.
 
 ## What has no control at all
 
 Stated plainly so you do not go hunting:
 
-- **There is no way to choose a primary factory.** The command exists in the engine; nothing in
-  the interface or on the keyboard issues it. With two War Factories, the game picks which one
-  units come out of.
-- **There is no player-placed map ping or marker.** The rings you see on the tactical map are
-  automatic "under attack" pings.
-- **There is no in-game chat.**
-- **Commander support powers cannot be fired with a mouse.** The five mission-reward powers
-  (airstrike, orbital scan, emergency repair, ore boost, chronoshift) are fully implemented in the
-  simulation and have no button. They are callable from the browser console only. This is a known
-  gap, not a secret. The per-unit **faction ability** on `Shift+F` is a different thing and does
-  work — see [Units and Verbs](/avihaymenahem/voltmarch/wiki/Units-and-Verbs).
+- There is no world-space ping wheel, emote wheel or taunt menu; the multiplayer marker is minimap-only.
+
+Two entries that used to be on this list are **no longer true**, and they are corrected on their
+own pages rather than left here:
+
+- **Choosing a primary factory** now has a control. Select one finished factory you own and press
+  **Set Primary** in the selection panel — see
+  [Base Building](/avihaymenahem/voltmarch/wiki/Base-Building).
+- **Commander support powers** are bought in a match from the Powers tab once you have a Command
+  Post, and are fired from the powers bar with the mouse. They stopped being mission rewards. See
+  [Base Building](/avihaymenahem/voltmarch/wiki/Base-Building). The per-unit **faction ability** on
+  `Shift+F` remains a different thing — see
+  [Units and Verbs](/avihaymenahem/voltmarch/wiki/Units-and-Verbs).
 
 ---
 
